@@ -1398,7 +1398,7 @@ function win(){
   $('winInfo').innerHTML = mode + ' chất' + (gameKind === 'daily' ? '' : ' · ' + DIFF_N[gdiff]) + '<br>Điểm: <b>' + score + '</b>' + (recS ? ' 🏅' : '') + '<br>Thời gian: <b>' + fmtT(t) + '</b>' + (recT ? ' ⚡' : '') +
     ' · Nước: <b>' + moves + '</b><br>Chuỗi thắng: <b>' + s.streak + '</b>' + ((recS || recT) ? '<br><span style="color:#b45309;font-weight:800">Kỷ lục mới!</span>' : '');
   $('winInfo').innerHTML = '<div class="seedtag">' + seedLabel() + '</div>' + $('winInfo').innerHTML;
-  var _li = licInfo(); $('winFoot').innerHTML = 'Phát triển bởi: <b>TaiDauTieng@gmail.com</b> · Phiên bản <b>' + gameVer() + '</b><br><span class="' + (_li.cls === 'bad' ? 'lb' : _li.cls === 'warn' ? 'lw' : '') + '">' + _li.short.charAt(0).toUpperCase() + _li.short.slice(1) + '</span>';
+  var _li = licInfo(); $('winFoot').innerHTML = 'Phát triển bởi: <b>TaiDauTieng@gmail.com</b><br><span style="white-space:nowrap">Phiên bản <b>' + gameVer() + '</b></span> · <span class="' + (_li.cls === 'bad' ? 'lb' : _li.cls === 'warn' ? 'lw' : '') + '">' + _li.short.charAt(0).toUpperCase() + _li.short.slice(1) + '</span>';
   $('winXp').innerHTML = '<div style="margin-top:10px;font-weight:800;color:#2f8a52">+' + gain + ' XP' + (gameKind === 'daily' ? ' (có thưởng thử thách)' : '') + '</div>' + xpHtml();
   // màn ăn mừng cổ điển: cả bộ bài nảy tung khắp màn hình (chạm để bỏ qua) → pháo giấy → bảng kết quả
   $('winNew').textContent = gameKind === 'daily' ? '▶ Chơi tiếp (vòng thường)' : '▶ Vòng tiếp theo (Vòng ' + nextRound(cfg.suits || mode, cfg.diff == null ? 1 : cfg.diff) + ')';

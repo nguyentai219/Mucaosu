@@ -18,6 +18,7 @@ Số phiên bản theo dạng **`Z.X.Y`**:
 
 | Phiên bản | Ngày | Thay đổi |
 |-----------|------|----------|
+| **v3.4.0** | 2026-11-30 | 🃏 **Xếp Bài 1.4.3**: chân trang màn chiến thắng đưa cả chữ **"Phiên bản 1.4.3"** xuống dòng 2 cùng số ngày sử dụng còn lại (màn dọc trước đây bị tách "Phiên bản" / "1.4.3" ra 2 dòng) |
 | **v3.3.9** | 2026-11-30 | 🃏 **Xếp Bài 1.4.3**: trang chủ game làm lại chuyên nghiệp hơn — bảng thông tin (số chất · độ khó, cấp, vòng tiếp, vòng đã qua, tổng sao, tỉ lệ thắng, ván đang dở), dòng hạn dùng theo app Mủ Cao Su, nút Chơi tiếp / Chơi mới / Bản đồ, màn ngang chia 2 cột, chân trang "Phát triển bởi: TaiDauTieng@gmail.com · Phiên bản"; màn chiến thắng thêm dòng phát triển bởi · phiên bản · số ngày sử dụng còn lại, thêm nút **🏠 Về trang chủ**, màn ngang chia 3 cột với các nút bấm ở giữa cho dễ bấm, không bị cắt |
 | **v3.3.8** | 2026-11-27 | 🃏 **Xếp Bài 1.4.2**: thêm **chia bài bắt buộc** — khi trên bàn còn ít hơn 10 lá (không thể lấp đủ mọi cột trống) mà xấp vẫn còn bài thì được chia dù đang có cột trống (mức Trung bình/Khó trước đây báo "Phải lấp đầy các cột trống" và kẹt ván) |
 | **v3.3.7** | 2026-11-25 | 🐛 Sửa lỗi **chạm nút 🛒 trong game không hiện hộp hỏi "Về trang Thu Mua?"** trên điện thoại: hộp vừa hiện lúc nhấc ngón tay thì cú chạm đó bị tính là bấm ra ngoài hộp nên đóng ngay. Nay mở hộp sau khi chạm xong; hộp hỏi trong game bỏ qua cú chạm ra ngoài trong 0,4 giây đầu. Cất game giữ nguyên kích thước khung (ẩn đi) — sửa lỗi vẽ nền của Vườn Quả khi cất game. |
