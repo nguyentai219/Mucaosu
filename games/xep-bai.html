@@ -70,10 +70,40 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--felt3);font-fami
 #splash p{margin:10px 0 0;color:#ffe9a8;font-weight:700;animation:ttl 1s .9s both}
 #splash .sver{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#fff;opacity:.55}
 @media (orientation:landscape) and (max-height:560px){#splash .fan{transform:scale(.72);margin:-26px 0 -34px}#splash h1{font-size:30px}#splash .tap{margin-top:14px!important}#splash .sver{bottom:6px}}
-#splash .home-btns{width:100%;max-width:300px;margin-top:22px;padding:0 20px;box-sizing:content-box}#splash .home-btns .btn{font-size:16px;padding:13px}
+/* trang chủ 1.4.3: thương hiệu + bảng thông tin (tiến trình, sao, tỉ lệ thắng, hạn dùng) + nút */
+#splash .hm-wrap{display:flex;flex-direction:column;align-items:center;width:100%;max-width:980px;padding:0 18px;box-sizing:border-box}
+#splash .hm-brand{display:flex;flex-direction:column;align-items:center}
+#splash .hm-panel{width:100%;max-width:360px;margin-top:16px}
+#splash .hm-card{background:rgba(6,32,18,.42);border:1px solid rgba(255,233,168,.22);border-radius:18px;padding:12px 12px 10px;box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(3px)}
+#splash .hm-mode{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:14px}
+#splash .hm-lv{font-size:12px;font-weight:800;color:#7a4b00;background:linear-gradient(135deg,#ffe08a,#f4b942);padding:3px 9px;border-radius:999px;white-space:nowrap}
+#splash .hm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+#splash .hm-stats div{background:rgba(255,255,255,.08);border-radius:12px;padding:7px 2px 6px;text-align:center}
+#splash .hm-stats b{display:block;color:#ffd166;font-size:19px;font-weight:900;line-height:1.15}
+#splash .hm-stats span{display:block;color:#e8f3ea;font-size:10.5px;font-weight:700;opacity:.85;margin-top:2px;white-space:nowrap}
+#splash .home-info{margin-top:8px;text-align:center;font-size:12.5px;color:#ffe9a8;font-weight:700}
+#splash .home-info:empty{display:none}
+#splash .hm-lic{display:block;width:100%;margin-top:9px;padding:8px 10px;border-radius:12px;border:1px solid rgba(134,239,172,.45);background:rgba(34,197,94,.16);color:#d1fae5;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#splash .hm-lic.warn{border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.16);color:#fde68a}
+#splash .hm-lic.bad{border-color:rgba(248,113,113,.7);background:rgba(220,38,38,.25);color:#fecaca}
+#splash .hm-lic.info{cursor:default}
+#splash .home-btns{margin-top:12px}
+#splash .home-btns .btn{font-size:16px;padding:13px;margin-top:0}
+#splash .hm-row{display:flex;gap:10px;margin-top:10px}
+#splash .hm-row .btn{flex:1;font-size:15px;white-space:nowrap}
 #splash .home-sync{display:none;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(180,35,24,.55);color:#fff;font-size:12px;line-height:1.45;text-align:center}
-#splash .home-info{margin-top:8px;text-align:center;font-size:12.5px;color:#ffe9a8;opacity:.85}
-@media (orientation:landscape) and (max-height:560px){#splash .home-btns{display:flex;flex-wrap:wrap;gap:10px;max-width:460px;margin-top:10px}#splash .home-btns .btn{flex:1}#splash .home-sync{flex-basis:100%;margin-top:0}#splash .home-btns .btn{margin-top:0}#splash .home-info{display:none}}
+#splash .sver{font-size:11.5px;opacity:.7}
+@media (orientation:landscape) and (max-height:560px){
+  #splash .hm-wrap{flex-direction:row;justify-content:center;gap:clamp(20px,6vw,70px)}
+  #splash .hm-brand{flex:0 0 auto}
+  #splash .hm-panel{max-width:420px;margin-top:0;flex:1 1 380px}
+  #splash .fan{transform:scale(.8);margin:-22px 0 -26px}
+  #splash .hm-stats b{font-size:17px}
+  #splash .home-btns{margin-top:10px}
+  #splash .home-btns .btn{padding:11px}
+  #splash .home-btns{display:flex;gap:10px;flex-wrap:wrap}#splash .home-btns>#hContinue{flex:1 1 0}#splash .hm-row{flex:1.6 1 0;margin-top:0}#splash .home-sync{flex-basis:100%;margin-top:0}
+}
+@media (orientation:landscape) and (max-height:380px){#splash .fan{transform:scale(.6);margin:-40px 0 -44px}#splash h1{font-size:26px}#splash .hm-card{padding:9px 10px 8px}#splash .hm-stats{margin-top:7px}#splash .hm-lic{margin-top:7px;padding:6px}}
 #splash .tap{margin-top:34px;color:#fff;opacity:.85;font-weight:700;animation:blink 1.4s 1.4s infinite both}
 @keyframes blink{50%{opacity:.25}}
 /* thanh trên */
@@ -173,6 +203,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--felt3);font-fami
 .win-cup{font-size:64px;text-align:center;animation:cup 1s ease infinite alternate}
 @keyframes cup{to{transform:scale(1.12) rotate(-6deg)}}
 @media (orientation:landscape) and (max-height:560px){.win-cup{font-size:40px}#ovWin .big{line-height:1.5}}
+.win-foot{margin-top:12px;padding-top:9px;border-top:1px dashed #d9c99a;text-align:center;font-size:12px;line-height:1.55;color:#5b6b60}
+.win-foot b{color:#1d5a37}.win-foot .lw{color:#b45309}.win-foot .lb{color:#b42318}
+@media (orientation:landscape) and (max-height:560px){
+  #ovWin .box{max-width:680px;display:flex;gap:18px;align-items:center;padding:14px 18px}
+  #ovWin .win-l{flex:1 1 0;min-width:0;text-align:center}#ovWin .win-r{flex:1.1 1 0;min-width:0}
+  #ovWin .win-cup{font-size:44px}#ovWin h3{margin:2px 0 0;font-size:19px}#ovWin .big{margin:4px 0 0;font-size:14px;line-height:1.5}
+  #ovWin #winNew{margin-top:0}#ovWin #winXp>div:first-child{margin-top:8px!important}#ovWin .win-foot{margin-top:8px;padding-top:7px}
+}
 .big{font-size:15px;line-height:1.8;text-align:center}
 .big b{font-size:17px}
 /* lời khen / combo / nảy khi đặt bài / tự hoàn thành / cấp độ */
@@ -274,7 +312,23 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 </div>
 <div class="side" id="sideL"></div><div class="side" id="sideR"></div><div class="side" id="sideT"></div>
 <button id="autoBtn">⚡ Tự hoàn thành</button>
-<div id="splash"><div class="fan" id="fan"></div><h1>XẾP BÀI</h1><p>Xếp đủ 8 dãy K → A để chiến thắng</p><div class="home-btns"><button class="btn daily" id="hContinue">▶ Chơi tiếp</button><button class="btn pri" id="hNew">🆕 Chơi mới</button><button class="btn sec" id="hMap">🗺️ Bản đồ màn chơi</button><div class="home-info" id="hInfo"></div><div class="home-sync" id="hSync"></div></div><div class="sver" id="splashVer"></div></div>
+<div id="splash"><div class="hm-wrap">
+  <div class="hm-brand"><div class="fan" id="fan"></div><h1>XẾP BÀI</h1><p>Xếp đủ 8 dãy K → A để chiến thắng</p></div>
+  <div class="hm-panel">
+    <div class="hm-card">
+      <div class="hm-mode"><span id="hMode"></span><span class="hm-lv" id="hLv"></span></div>
+      <div class="hm-stats">
+        <div><b id="hsNext">1</b><span>Vòng tiếp</span></div>
+        <div><b id="hsWon">0</b><span>Đã qua</span></div>
+        <div><b id="hsStar">0</b><span>⭐ Sao</span></div>
+        <div><b id="hsRate">–</b><span>Tỉ lệ thắng</span></div>
+      </div>
+      <div class="home-info" id="hInfo"></div>
+      <button class="hm-lic" id="hLic"></button>
+    </div>
+    <div class="home-btns"><button class="btn daily" id="hContinue">▶ Chơi tiếp</button><div class="hm-row"><button class="btn pri" id="hNew">🆕 Chơi mới</button><button class="btn sec" id="hMap">🗺️ Bản đồ</button></div><div class="home-sync" id="hSync"></div></div>
+  </div>
+</div><div class="sver" id="splashVer"></div></div>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
 
@@ -354,11 +408,12 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 </div></div>
 <!-- Thắng -->
 <div class="ov" id="ovWin"><div class="box">
-  <div class="win-cup">🏆</div><h3>Chúc mừng, bạn đã thắng!</h3>
-  <div class="big" id="winInfo"></div>
-  <button class="btn pri" id="winNew">▶ Vòng tiếp theo</button>
+  <div class="win-l"><div class="win-cup">🏆</div><h3>Chúc mừng, bạn đã thắng!</h3>
+  <div class="big" id="winInfo"></div></div>
+  <div class="win-r"><button class="btn pri" id="winNew">▶ Vòng tiếp theo</button>
   <button class="btn sec" id="winPick">🎯 Đổi số chất / độ khó</button>
   <div id="winXp"></div>
+  <div class="win-foot" id="winFoot"></div></div>
 </div></div>
 
 <script>
@@ -1339,6 +1394,7 @@ function win(){
   $('winInfo').innerHTML = mode + ' chất' + (gameKind === 'daily' ? '' : ' · ' + DIFF_N[gdiff]) + '<br>Điểm: <b>' + score + '</b>' + (recS ? ' 🏅' : '') + '<br>Thời gian: <b>' + fmtT(t) + '</b>' + (recT ? ' ⚡' : '') +
     ' · Nước: <b>' + moves + '</b><br>Chuỗi thắng: <b>' + s.streak + '</b>' + ((recS || recT) ? '<br><span style="color:#b45309;font-weight:800">Kỷ lục mới!</span>' : '');
   $('winInfo').innerHTML = '<div class="seedtag">' + seedLabel() + '</div>' + $('winInfo').innerHTML;
+  var _li = licInfo(); $('winFoot').innerHTML = 'Phát triển bởi: <b>TaiDauTieng@gmail.com</b> · Phiên bản <b>' + gameVer() + '</b><br><span class="' + (_li.cls === 'bad' ? 'lb' : _li.cls === 'warn' ? 'lw' : '') + '">' + _li.short.charAt(0).toUpperCase() + _li.short.slice(1) + '</span>';
   $('winXp').innerHTML = '<div style="margin-top:10px;font-weight:800;color:#2f8a52">+' + gain + ' XP' + (gameKind === 'daily' ? ' (có thưởng thử thách)' : '') + '</div>' + xpHtml();
   // màn ăn mừng cổ điển: cả bộ bài nảy tung khắp màn hình (chạm để bỏ qua) → pháo giấy → bảng kết quả
   $('winNew').textContent = gameKind === 'daily' ? '▶ Chơi tiếp (vòng thường)' : '▶ Vòng tiếp theo (Vòng ' + nextRound(cfg.suits || mode, cfg.diff == null ? 1 : cfg.diff) + ')';
@@ -1512,7 +1568,7 @@ function applyOrient(say){
   if (say) toast(cfg.land ? '🔄 Đã chuyển màn hình ngang' : '🔄 Đã trở lại xoay tự do');
 }
 // số phiên bản đang cài: lấy từ Android (luôn khớp file APK), dự phòng hằng số
-var GAME_VER = '1.4.2';
+var GAME_VER = '1.4.3';
 function gameVer(){ try { if (window.Android && Android.version) return Android.version(); } catch(e){} return GAME_VER; }
 function renderSet(){
   var dv = cfg.diff == null ? 1 : cfg.diff;
@@ -1588,19 +1644,28 @@ window.addEventListener('resize', function(){ fxSize(); _zoomGrow = true; if (co
   cards.forEach(function(c, i){ var d = document.createElement('div'); d.className = 'fc'; d.style.backgroundImage = cardFace(c[0], c[1]);
     d.style.transform = 'rotate(' + ((i - 2) * 16) + 'deg)'; d.style.animationDelay = (i * 0.08) + 's'; d.style.zIndex = i; fan.appendChild(d); });
   var sp = $('splash'), gone = false;
-  $('splashVer').textContent = 'TaiDauTieng@gmail.com · Phiên bản ' + gameVer();
+  $('splashVer').textContent = 'Phát triển bởi: TaiDauTieng@gmail.com · Phiên bản ' + gameVer();
   // Trang chủ: 2 nút — Chơi tiếp (ván trước đó; còn ván dở thì hỏi chơi tiếp hay mở lại từ đầu) / Chơi mới (từ Vòng 1)
   function hide(fn){ if (gone) return; gone = true; sp.classList.add('hide'); ac(); musicStart(); setTimeout(function(){ if (gone) sp.style.display = 'none'; }, 600);
     if (fn) fn(); setTimeout(function(){ if (licLeft() <= 0) licCheck(); licSync(); }, 700); }
   window.homeShown = function(){ return !gone; };
-  window.updHomeSync = function(){ var st = syncGet(), el = $('hSync'), np = pendGet().length + (LS.get('lic_dirty', '') === '1' ? 1 : 0);
+  window.updHomeSync = function(){ if (window.homeInfo && !gone) try { homeInfo(); } catch(e){} var st = syncGet(), el = $('hSync'), np = pendGet().length + (LS.get('lic_dirty', '') === '1' ? 1 : 0);
     if (!st.err){ el.style.display = 'none'; return; }
     el.style.display = 'block';
     el.innerHTML = '⚠️ Chưa đồng bộ được bản quyền với máy chủ: ' + st.err + ' (' + fmtWhen(st.errAt) + ')' + (np ? ' · còn thay đổi chưa gửi' : '') +
       '<br>Lần đồng bộ thành công gần nhất: ' + fmtWhen(st.ok) + ' · tự thử lại mỗi 15 phút'; };
   setTimeout(updHomeSync, 0);
-  function homeInfo(){ var m = cfg.suits || 1, d = cfg.diff == null ? 1 : cfg.diff, n = nextRound(m, d);
-    $('hInfo').textContent = m + ' chất · ' + DIFF_N[d] + ' · ' + (cols && moves > 0 && !won ? 'đang chơi dở ' + seedLabel().replace(/^\S+ /, '') : 'tới Vòng ' + n); }
+  function homeInfo(){ var m = cfg.suits || 1, d = cfg.diff == null ? 1 : cfg.diff, n = nextRound(m, d), w = maxRound(m, d) - 1, rb = rbestGet(), st = 0, q;
+    for (q = 1; q <= w; q++) st += starsOf(rb[m + '_' + d + '_' + q]);
+    var so = statOf(stats(), m, d);
+    $('hMode').textContent = '🃏 ' + m + ' chất · ' + DIFF_N[d];
+    try { $('hLv').textContent = 'Cấp ' + lvOf(xpGet()); } catch(e){ $('hLv').style.display = 'none'; }
+    $('hsNext').textContent = n; $('hsWon').textContent = w; $('hsStar').textContent = st;
+    $('hsRate').textContent = so.played ? Math.round(so.won * 100 / so.played) + '%' : '–';
+    $('hInfo').textContent = cols && moves > 0 && !won ? '⏸ Đang chơi dở ' + seedLabel().replace(/^\S+ /, '') + ' · ' + moves + ' nước' : '';
+    var li = licInfo(), el = $('hLic'); el.textContent = li.text; el.className = 'hm-lic ' + li.cls; }
+  window.homeInfo = homeInfo;
+  $('hLic').onclick = function(e){ e.stopPropagation(); if (!licInfo().info) openLic(false); };
   $('hContinue').onclick = function(e){ e.stopPropagation(); hide(function(){
     if (cols && moves > 0 && !won) showResume();          // ván dở → hỏi chơi tiếp hay mở lại từ đầu ván đó
     else if (cols && !won && startDeck){ if (moves) startClock(); } // ván mới chia, chưa đi nước nào → vào chơi luôn
@@ -1649,6 +1714,11 @@ function dayStart(t){ var d = new Date(t); return new Date(d.getFullYear(), d.ge
 function licToday(){ var t = dayStart(Date.now()), seen = +LS.get('lic_seen', '0') || 0; if (t > seen){ LS.set('lic_seen', String(t)); return t; } return seen; }
 function licExpiry(){ return +LS.get('lic_exp', '0') || 0; } // 0 = máy chưa kích hoạt (chưa hỏi được Supabase)
 function licLeft(){ var e = licExpiry(); return e ? Math.round((dayStart(e) - licToday()) / MS_DAY) : 0; }
+// thông tin hạn dùng để hiện ở trang chủ / màn thắng
+function licInfo(){ var e = licExpiry(), n = licLeft();
+  if (!e) return { days: null, text: '🔑 Chưa kích hoạt — cần mạng lần đầu · Gia hạn', short: 'chưa kích hoạt bản quyền', cls: 'warn' };
+  if (n <= 0) return { days: 0, text: '🔑 Đã hết hạn sử dụng · Gia hạn', short: 'đã hết hạn sử dụng', cls: 'bad' };
+  return { days: n, text: '🔑 Còn ' + n + ' ngày sử dụng · Gia hạn', short: 'bạn còn ' + n + ' ngày sử dụng', cls: n <= 3 ? 'warn' : '' }; }
 function licText(){ var n = licLeft(); return n > 0 ? '🔑 Bản quyền: còn ' + n + ' ngày · Gia hạn' : '🔑 Đã hết hạn sử dụng · Gia hạn'; }
 function pwToday(){ var d = new Date(); return _GH_PW_PREFIX + devCode() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 function usedCodes(){ try { return JSON.parse(LS.get('lic_used', '[]')) || []; } catch(e){ return []; } }
@@ -1790,6 +1860,11 @@ licSync = function(){ return Promise.resolve('ok'); };
 licCheck = function(){ return true; };
 openLic = function(){};
 $('licRow').style.display = 'none';
+// hạn dùng hiển thị ở trang chủ / màn thắng = hạn dùng của app Mủ Cao Su (game không có bản quyền riêng)
+licInfo = function(){ var n = null; try { if (window.parent !== window && typeof window.parent.getRemainingDays === 'function') n = window.parent.getRemainingDays(); } catch(e){}
+  if (n == null || isNaN(n)) return { days: null, text: '🔑 Dùng theo bản quyền app Mủ Cao Su', short: 'dùng theo bản quyền app Mủ Cao Su', cls: 'info', info: true };
+  if (n <= 0) return { days: 0, text: '🔑 App Mủ Cao Su đã hết hạn sử dụng', short: 'app Mủ Cao Su đã hết hạn sử dụng', cls: 'bad info', info: true };
+  return { days: n, text: '🔑 Còn ' + n + ' ngày sử dụng (theo app Mủ Cao Su)', short: 'bạn còn ' + n + ' ngày sử dụng', cls: (n <= 3 ? 'warn ' : '') + 'info', info: true }; };
 // ─────────── KHỞI ĐỘNG ───────────
 applyFelt(); fxSize(); applyOrient(false);
 document.addEventListener('pointerdown', function(){ _lastAct = Date.now(); if (cfg.music) musicStart(); }, true);
