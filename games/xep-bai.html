@@ -203,13 +203,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--felt3);font-fami
 .win-cup{font-size:64px;text-align:center;animation:cup 1s ease infinite alternate}
 @keyframes cup{to{transform:scale(1.12) rotate(-6deg)}}
 @media (orientation:landscape) and (max-height:560px){.win-cup{font-size:40px}#ovWin .big{line-height:1.5}}
+.win-row{display:flex;gap:8px}.win-row .btn{flex:1;padding:12px 6px;white-space:nowrap;font-size:14.5px}
 .win-foot{margin-top:12px;padding-top:9px;border-top:1px dashed #d9c99a;text-align:center;font-size:12px;line-height:1.55;color:#5b6b60}
 .win-foot b{color:#1d5a37}.win-foot .lw{color:#b45309}.win-foot .lb{color:#b42318}
 @media (orientation:landscape) and (max-height:560px){
-  #ovWin .box{max-width:680px;display:flex;gap:18px;align-items:center;padding:14px 18px}
-  #ovWin .win-l{flex:1 1 0;min-width:0;text-align:center}#ovWin .win-r{flex:1.1 1 0;min-width:0}
-  #ovWin .win-cup{font-size:44px}#ovWin h3{margin:2px 0 0;font-size:19px}#ovWin .big{margin:4px 0 0;font-size:14px;line-height:1.5}
-  #ovWin #winNew{margin-top:0}#ovWin #winXp>div:first-child{margin-top:8px!important}#ovWin .win-foot{margin-top:8px;padding-top:7px}
+  /* màn ngang: 3 cột — kết quả | NÚT BẤM Ở GIỮA (dễ bấm) | XP + thông tin */
+  #ovWin .box{max-width:900px;display:flex;gap:16px;align-items:center;padding:14px 16px}
+  #ovWin .win-l{flex:1 1 0;min-width:0;text-align:center}#ovWin .win-c{flex:1.05 1 0;min-width:0}#ovWin .win-r{flex:1 1 0;min-width:0}
+  #ovWin .win-cup{font-size:40px}#ovWin h3{margin:2px 0 0;font-size:18px}#ovWin .big{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+  #ovWin #winNew{margin-top:0;padding:16px 8px;font-size:16px}
+  #ovWin .win-row{flex-direction:column;gap:0}#ovWin .win-row .btn{margin-top:10px;padding:13px 6px;font-size:15px}
+  #ovWin #winXp>div:first-child{margin-top:0!important}#ovWin .win-foot{margin-top:10px;padding-top:8px;font-size:11.5px}
 }
 .big{font-size:15px;line-height:1.8;text-align:center}
 .big b{font-size:17px}
@@ -410,9 +414,9 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 <div class="ov" id="ovWin"><div class="box">
   <div class="win-l"><div class="win-cup">🏆</div><h3>Chúc mừng, bạn đã thắng!</h3>
   <div class="big" id="winInfo"></div></div>
-  <div class="win-r"><button class="btn pri" id="winNew">▶ Vòng tiếp theo</button>
-  <button class="btn sec" id="winPick">🎯 Đổi số chất / độ khó</button>
-  <div id="winXp"></div>
+  <div class="win-c"><button class="btn pri" id="winNew">▶ Vòng tiếp theo</button>
+  <div class="win-row"><button class="btn sec" id="winPick">🎯 Đổi chất / độ khó</button><button class="btn sec" id="winHome">🏠 Về trang chủ</button></div></div>
+  <div class="win-r"><div id="winXp"></div>
   <div class="win-foot" id="winFoot"></div></div>
 </div></div>
 
@@ -1540,6 +1544,7 @@ $('newCancel').onclick = function(){ close('ovNew'); };
 $('bDaily').onclick = function(){ cfg.suits = _ns.m; saveCfg(); close('ovNew'); close('ovWin'); newGame(_ns.m, true); };
 function nextAfterWin(){ close('ovWin'); newGame(cfg.suits || mode); } // ván đã xong → sang luôn vòng mới cùng số chất + độ khó đang chọn, không hỏi
 $('winNew').onclick = nextAfterWin;
+$('winHome').onclick = function(){ close('ovWin'); showHome(); };
 $('winPick').onclick = function(){ close('ovWin'); $('newWarn').style.display = 'none'; openNew(); };
 $('bHint').onclick = function(){ ac(); hint(); };
 $('bUndo').onclick = function(){ ac(); undo(); };
