@@ -203,16 +203,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--felt3);font-fami
 .win-cup{font-size:64px;text-align:center;animation:cup 1s ease infinite alternate}
 @keyframes cup{to{transform:scale(1.12) rotate(-6deg)}}
 @media (orientation:landscape) and (max-height:560px){.win-cup{font-size:40px}#ovWin .big{line-height:1.5}}
-.win-row{display:flex;gap:8px}.win-row .btn{flex:1;padding:12px 6px;white-space:nowrap;font-size:14.5px}
+.win-row{display:flex;gap:8px;margin-top:12px}.win-row .btn{margin-top:0}#winNew{margin-top:10px;padding:16px;font-size:17px}.win-row .btn{flex:1;padding:12px 6px;white-space:nowrap;font-size:14.5px}
 .win-foot{margin-top:12px;padding-top:9px;border-top:1px dashed #d9c99a;text-align:center;font-size:12px;line-height:1.55;color:#5b6b60}
 .win-foot b{color:#1d5a37}.win-foot .lw{color:#b45309}.win-foot .lb{color:#b42318}
 @media (orientation:landscape) and (max-height:560px){
   /* màn ngang: 3 cột — kết quả | NÚT BẤM Ở GIỮA (dễ bấm) | XP + thông tin */
   #ovWin .box{max-width:900px;display:flex;gap:16px;align-items:center;padding:14px 16px}
-  #ovWin .win-l{flex:1 1 0;min-width:0;text-align:center}#ovWin .win-c{flex:1.05 1 0;min-width:0}#ovWin .win-r{flex:1 1 0;min-width:0}
+  #ovWin .win-l{flex:1 1 0;min-width:0;text-align:center;order:1}#ovWin .win-c{flex:1.05 1 0;min-width:0;order:2}#ovWin .win-r{flex:1 1 0;min-width:0;order:3}
   #ovWin .win-cup{font-size:40px}#ovWin h3{margin:2px 0 0;font-size:18px}#ovWin .big{margin:4px 0 0;font-size:13.5px;line-height:1.5}
-  #ovWin #winNew{margin-top:0;padding:16px 8px;font-size:16px}
-  #ovWin .win-row{flex-direction:column;gap:0}#ovWin .win-row .btn{margin-top:10px;padding:13px 6px;font-size:15px}
+  #ovWin #winNew{margin-top:10px;padding:18px 8px;font-size:16px}
+  #ovWin .win-row{flex-direction:column;gap:10px;margin-top:0}#ovWin .win-row .btn{margin-top:0;padding:12px 6px;font-size:15px}
   #ovWin #winXp>div:first-child{margin-top:0!important}#ovWin .win-foot{margin-top:10px;padding-top:8px;font-size:11.5px}
 }
 .big{font-size:15px;line-height:1.8;text-align:center}
@@ -296,6 +296,23 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 </style>
 </head>
 <body>
+<div id="splash"><div class="hm-wrap">
+  <div class="hm-brand"><div class="fan" id="fan"></div><h1>XẾP BÀI</h1><p>Xếp đủ 8 dãy K → A để chiến thắng</p></div>
+  <div class="hm-panel">
+    <div class="hm-card">
+      <div class="hm-mode"><span id="hMode"></span><span class="hm-lv" id="hLv"></span></div>
+      <div class="hm-stats">
+        <div><b id="hsNext">1</b><span>Vòng tiếp</span></div>
+        <div><b id="hsWon">0</b><span>Đã qua</span></div>
+        <div><b id="hsStar">0</b><span>⭐ Sao</span></div>
+        <div><b id="hsRate">–</b><span>Tỉ lệ thắng</span></div>
+      </div>
+      <div class="home-info" id="hInfo"></div>
+      <button class="hm-lic" id="hLic"></button>
+    </div>
+    <div class="home-btns"><button class="btn daily" id="hContinue">▶ Chơi tiếp</button><div class="hm-row"><button class="btn pri" id="hNew">🆕 Chơi mới</button><button class="btn sec" id="hMap">🗺️ Bản đồ</button></div><div class="home-sync" id="hSync"></div></div>
+  </div>
+</div><div class="sver" id="splashVer"></div></div>
 <div id="app">
   <div class="top">
     <button class="ib" id="bMenu" aria-label="Thống kê"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 20h3V10H5v10zm5.5 0h3V4h-3v16zM16 20h3v-7h-3v7z"/></svg><span class="lvbadge" id="lvBadge">1</span></button>
@@ -316,23 +333,6 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 </div>
 <div class="side" id="sideL"></div><div class="side" id="sideR"></div><div class="side" id="sideT"></div>
 <button id="autoBtn">⚡ Tự hoàn thành</button>
-<div id="splash"><div class="hm-wrap">
-  <div class="hm-brand"><div class="fan" id="fan"></div><h1>XẾP BÀI</h1><p>Xếp đủ 8 dãy K → A để chiến thắng</p></div>
-  <div class="hm-panel">
-    <div class="hm-card">
-      <div class="hm-mode"><span id="hMode"></span><span class="hm-lv" id="hLv"></span></div>
-      <div class="hm-stats">
-        <div><b id="hsNext">1</b><span>Vòng tiếp</span></div>
-        <div><b id="hsWon">0</b><span>Đã qua</span></div>
-        <div><b id="hsStar">0</b><span>⭐ Sao</span></div>
-        <div><b id="hsRate">–</b><span>Tỉ lệ thắng</span></div>
-      </div>
-      <div class="home-info" id="hInfo"></div>
-      <button class="hm-lic" id="hLic"></button>
-    </div>
-    <div class="home-btns"><button class="btn daily" id="hContinue">▶ Chơi tiếp</button><div class="hm-row"><button class="btn pri" id="hNew">🆕 Chơi mới</button><button class="btn sec" id="hMap">🗺️ Bản đồ</button></div><div class="home-sync" id="hSync"></div></div>
-  </div>
-</div><div class="sver" id="splashVer"></div></div>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
 
@@ -415,10 +415,10 @@ body.land .side .bb{flex-direction:column!important;justify-content:center;min-w
 <div class="ov" id="ovWin"><div class="box">
   <div class="win-l"><div class="win-cup">🏆</div><h3>Chúc mừng, bạn đã thắng!</h3>
   <div class="big" id="winInfo"></div></div>
-  <div class="win-c"><button class="btn pri" id="winNew">▶ Vòng tiếp theo</button>
-  <div class="win-row"><button class="btn sec" id="winPick">🎯 Đổi chất / độ khó</button><button class="btn sec" id="winHome">🏠 Về trang chủ</button></div></div>
   <div class="win-r"><div id="winXp"></div>
   <div class="win-foot" id="winFoot"></div></div>
+  <div class="win-c"><div class="win-row"><button class="btn sec" id="winHome">🏠 Về trang chủ</button><button class="btn sec" id="winPick">🎯 Đổi chất / độ khó</button></div>
+  <button class="btn pri" id="winNew">▶ Vòng tiếp theo</button></div>
 </div></div>
 
 <script>
@@ -1584,7 +1584,7 @@ function applyOrient(say){
   if (say) toast(cfg.land ? '🔄 Đã chuyển màn hình ngang' : '🔄 Đã trở lại xoay tự do');
 }
 // số phiên bản đang cài: lấy từ Android (luôn khớp file APK), dự phòng hằng số
-var GAME_VER = '1.4.4';
+var GAME_VER = '1.4.5';
 function gameVer(){ try { if (window.Android && Android.version) return Android.version(); } catch(e){} return GAME_VER; }
 function renderSet(){
   var dv = cfg.diff == null ? 1 : cfg.diff;
@@ -1612,16 +1612,19 @@ window.onAndroidBack = function(){
   return true;
 };
 var _hiddenAt = 0;
-window.onAppPause = function(){ stopClock(); save(); musicStop(); if (!_hiddenAt) _hiddenAt = Date.now(); };
+window.onAppPause = function(){ stopClock(); save(); musicStop(); if (!_hiddenAt) _hiddenAt = Date.now();
+  // mở lại app luôn vào thẳng trang chủ: đóng các bảng tạm (trừ bảng bản quyền khi bị khoá) + bản đồ, hiện trang chủ ngay
+  try { document.querySelectorAll('.ov.show').forEach(function(o){ if (o.id !== 'ovLic') o.classList.remove('show'); }); if ($('ovMap').classList.contains('show')) $('ovMap').classList.remove('show'); } catch(e){}
+  if (!homeShown()) showHome(); };
 window.onAppResume = function(){
   var away = _hiddenAt ? Date.now() - _hiddenAt : 0; _hiddenAt = 0;
-  if (!cols) return;
+  if (!cols){ nativeReady(); return; }
   if (AC) musicStart();
   if (Date.now() - _licSyncAt > 600000 || LS.get('lic_dirty', '') === '1' || syncGet().err) licSync();
   if (!licCheck()) return;
-  if (homeShown()) return; // đang ở trang chủ: chờ người chơi chọn
+  if (homeShown()){ nativeReady(); return; } // đang ở trang chủ: chờ người chơi chọn
   // Mở lại game (quay lại từ ngoài) → luôn về trang chủ; bấm "Chơi tiếp" để chơi tiếp đúng ván đang dở
-  if (away > 1500 && !anyOpen()){ showHome(); return; }
+  if (away > 1500 && !anyOpen()){ showHome(); nativeReady(); return; }
   if (moves && !won && !anyOpen()) startClock();
 };
 function showResume(){
@@ -1690,7 +1693,10 @@ window.addEventListener('resize', function(){ fxSize(); _zoomGrow = true; if (co
   $('hMap').onclick = function(e){ e.stopPropagation(); openMap(); };
   $('hNew').addEventListener('mapgo', function(){ hide(); });
   $('hNew').onclick = function(e){ e.stopPropagation(); hide(function(){ restartFromRound1(cfg.suits || 1, cfg.diff == null ? 1 : cfg.diff); }); };
-  window.showHome = function(){ stopClock(); homeInfo(); updHomeSync(); gone = false; sp.style.display = ''; void sp.offsetWidth; sp.classList.remove('hide'); };
+  window.showHome = function(){ stopClock(); try { homeInfo(); updHomeSync(); } catch(e){} gone = false;
+    sp.style.transition = 'none'; sp.style.display = ''; sp.classList.remove('hide'); void sp.offsetWidth; sp.style.transition = ''; };
+  // báo vỏ APK: trang chủ đã vẽ xong → bỏ màn che (2 khung hình để chắc chắn đã lên màn hình)
+  window.nativeReady = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ try { if (window.Android && Android.ready) Android.ready(); } catch(e){} }); }); };
   setTimeout(homeInfo, 0);
 })();
 
@@ -1886,6 +1892,7 @@ licInfo = function(){ var n = null; try { if (window.parent !== window && typeof
 applyFelt(); fxSize(); applyOrient(false);
 document.addEventListener('pointerdown', function(){ _lastAct = Date.now(); if (cfg.music) musicStart(); }, true);
 if (load()){ buildEls(); render(true); updStats(); updAuto(); }  // ván cũ nằm sẵn sau trang chủ; chọn Chơi tiếp / Chơi mới
+nativeReady();
 </script>
 </body>
 </html>
