@@ -18,6 +18,7 @@ Số phiên bản theo dạng **`Z.X.Y`**:
 
 | Phiên bản | Ngày | Thay đổi |
 |-----------|------|----------|
+| **v3.4.4** | 2026-12-02 | 🃏 **Xếp Bài 1.4.7**: trả lại **toàn bộ hiệu ứng 3D** của lá bài như bản 1.4.5 (lật bài xoay 3D, xoay khi chia, co giãn khi thu phóng); vẫn hết giật nhờ bỏ ánh sáng lung linh vẽ lại liên tục (giờ vẽ 1 lần) + chỉ tính bố cục 1 lần mỗi lần vẽ bàn |
 | **v3.4.3** | 2026-12-02 | 🃏 **Xếp Bài 1.4.6 — hết giật khi bàn nhiều lá**: lá bài phẳng (bỏ dựng 3D, mỗi lá trước đây là 3 lớp hình riêng), lật bài bằng co giãn ngang; ánh sáng nền vẽ 1 lần thay vì vẽ lại liên tục; mỗi lần vẽ bàn chỉ tính bố cục 1 lần; đo trên máy giả lập chậm: khung hình giật khi đi bài / kéo bài giảm về 0 |
 | **v3.4.2** | 2026-12-01 | 🃏 **Xếp Bài 1.4.5**: mở lại game luôn vào thẳng trang chủ, không còn chớp bàn chơi (vừa rời game là chuyển ngay về trang chủ, trang chủ hiện tức thì không mờ dần, màn chào nằm đầu trang); màn chiến thắng: **Về trang chủ** + Đổi chất / độ khó lên trên, nút **▶ Vòng tiếp theo** to ở dưới cùng cho dễ bấm |
 | **v3.4.1** | 2026-11-30 | 🃏 **Xếp Bài 1.4.4**: (1) thêm nút **🏠 Về trang chủ** trên đầu bảng "Ván mới" (giữ ván đang chơi); (2) mở lại game luôn vào trang chủ, bấm **Chơi tiếp** vào chơi tiếp ngay đúng ván đang dở (không hỏi lại); (3) **bổ sung kho màn chơi** — 1 chất ~4.200 ván gốc (Trung bình 132 → 1.587), 2 chất ~1.470, 4 chất ~160; các vòng cũ giữ nguyên ván, vòng sau lấy ván gốc mới, mỗi vòng 1 ván gốc khác nhau (trước đây Trung bình 1 chất chỉ có 33 ván gốc lặp lại) |
