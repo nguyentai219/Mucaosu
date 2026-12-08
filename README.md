@@ -18,6 +18,7 @@ Số phiên bản theo dạng **`Z.X.Y`**:
 
 | Phiên bản | Ngày | Thay đổi |
 |-----------|------|----------|
+| **v3.4.5** | 2026-12-08 | 🔒 Tách dữ liệu: thêm tiền tố `anhcuoi_` của app mới **Ảnh Cưới** (`/AnhCuoi/` trên cùng tên miền) vào `MCS_OTHER_APP_KEY_RE` để Mủ Cao Su không đồng bộ/xoá nhầm khoá của app đó |
 | **v3.4.4** | 2026-12-02 | 🃏 **Xếp Bài 1.4.7**: trả lại **toàn bộ hiệu ứng 3D** của lá bài như bản 1.4.5 (lật bài xoay 3D, xoay khi chia, co giãn khi thu phóng); vẫn hết giật nhờ bỏ ánh sáng lung linh vẽ lại liên tục (giờ vẽ 1 lần) + chỉ tính bố cục 1 lần mỗi lần vẽ bàn |
 | **v3.4.3** | 2026-12-02 | 🃏 **Xếp Bài 1.4.6 — hết giật khi bàn nhiều lá**: lá bài phẳng (bỏ dựng 3D, mỗi lá trước đây là 3 lớp hình riêng), lật bài bằng co giãn ngang; ánh sáng nền vẽ 1 lần thay vì vẽ lại liên tục; mỗi lần vẽ bàn chỉ tính bố cục 1 lần; đo trên máy giả lập chậm: khung hình giật khi đi bài / kéo bài giảm về 0 |
 | **v3.4.2** | 2026-12-01 | 🃏 **Xếp Bài 1.4.5**: mở lại game luôn vào thẳng trang chủ, không còn chớp bàn chơi (vừa rời game là chuyển ngay về trang chủ, trang chủ hiện tức thì không mờ dần, màn chào nằm đầu trang); màn chiến thắng: **Về trang chủ** + Đổi chất / độ khó lên trên, nút **▶ Vòng tiếp theo** to ở dưới cùng cho dễ bấm |
