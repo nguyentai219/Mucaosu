@@ -9,13 +9,45 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mủ Cao Su">
 <link rel="manifest" href="manifest.json">
+<script>
+// v3.3.8: APK bản đầy đủ (WebView, cầu nối window.MCSAndroid) — chia sẻ file / in / tải file xuống qua Android
+(function(){
+  var A = window.MCSAndroid; if (!A) return;
+  function b64(blob){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(blob); }); }
+  navigator.canShare = function(d){ return !!(d && ((d.files && d.files.length) || d.text || d.url)); };
+  navigator.share = function(d){
+    d = d || {};
+    if (d.files && d.files.length) {
+      var f = d.files[0];
+      return b64(f).then(function(x){ A.shareFile(f.name || 'file', f.type || 'application/octet-stream', x, d.title || '', d.text || ''); });
+    }
+    A.shareText(d.title || '', [d.text, d.url].filter(Boolean).join('\n'));
+    return Promise.resolve();
+  };
+  window.print = function(){ try { A.print(document.title || 'Mu Cao Su'); } catch(e){} };
+  function luu(name, href){
+    if (/^data:/.test(href)) { var m = href.match(/^data:([^;,]*)(;base64)?,(.*)$/); if (m) A.saveFile(name, m[1] || 'application/octet-stream', m[2] ? m[3] : btoa(unescape(decodeURIComponent(m[3])))); return; }
+    fetch(href).then(function(r){ return r.blob(); }).then(function(bl){ return b64(bl).then(function(x){ A.saveFile(name, bl.type || 'application/octet-stream', x); }); });
+  }
+  var oc = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function(){
+    if (this.hasAttribute('download') && /^(blob|data):/.test(this.href || '')) { luu(this.getAttribute('download') || 'tai-ve', this.href); return; }
+    return oc.apply(this, arguments);
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (a && /^(blob|data):/.test(a.href || '')) { e.preventDefault(); luu(a.getAttribute('download') || 'tai-ve', a.href); }
+  }, true);
+})();
+</script>
+
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" defer></script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-startup-image" href="splash.png">
-<title>Mua Bán Mủ Cao Su v3.3.7</title>
+<title>Mua Bán Mủ Cao Su v3.3.8</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 :root{
@@ -663,7 +695,7 @@ input[type=date]:focus{border-color:var(--gl)}
       </div>
       <div>
         <div class="logo-txt">Mua Bán Mủ Cao Su</div>
-        <div class="logo-ver">taidautieng@gmail.com · v3.3.7 <span id="license-countdown"></span></div>
+        <div class="logo-ver">taidautieng@gmail.com · v3.3.8 <span id="license-countdown"></span></div>
       </div>
     </div>
     <div class="hdr-acts sg-drop-wrap">
@@ -1440,6 +1472,19 @@ input[type=date]:focus{border-color:var(--gl)}
           <button onclick="openErrorLog()" style="flex:1;padding:9px;background:var(--gb);color:var(--gd);border:1.5px solid var(--gp);border-radius:var(--r);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">📋 Xem chi tiết lỗi</button>
         </div>
       </div>
+      <!-- v3.3.8: GỬI LỖI CHO NHÀ PHÁT TRIỂN (bảng mcs_bug_reports) -->
+      <div style="padding:14px 4px;border-top:1px solid var(--g100)">
+        <div style="font-size:14px;font-weight:700;color:var(--g800);margin-bottom:2px">🐞 Gửi lỗi cho nhà phát triển</div>
+        <div style="font-size:12px;color:var(--g600);margin-bottom:8px">App tự quét lỗi mới nhất rồi gửi kèm nhật ký cho nhà phát triển để sửa.</div>
+        <button onclick="openGuiLoi()" style="width:100%;padding:9px;border-radius:var(--r);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;background:#fef2f2;color:#b91c1c;border:1.5px solid #fca5a5">🐞 Gửi lỗi cho nhà phát triển</button>
+      </div>
+      <!-- v3.3.8: CẬP NHẬT APP (chỉ hiện trong APK bản đầy đủ) -->
+      <div id="apk-update-box" style="display:none;padding:14px 4px;border-top:1px solid var(--g100)">
+        <div style="font-size:14px;font-weight:700;color:var(--g800);margin-bottom:2px">⬆️ Cập nhật app</div>
+        <div id="apk-update-status" style="font-size:11.5px;color:var(--g600);margin-bottom:6px;word-break:break-word">—</div>
+        <button id="apk-update-btn" onclick="apkCheckUpdate()" style="width:100%;padding:9px;border-radius:var(--r);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--gb);color:var(--gd);border:1.5px solid var(--gp)">Kiểm tra cập nhật</button>
+        <div style="font-size:11px;color:var(--g400);margin-top:6px">App tự kiểm tra bản mới mỗi lần mở (sau ~30 giây) và 6 giờ / lần, tự tải sẵn rồi hỏi cài.</div>
+      </div>
       <!-- ĐỔI MẬT KHẨU QUẢN LÝ GIAO DỊCH -->
       <div style="padding:14px 4px;border-top:1px solid var(--g100)">
         <div style="font-size:14px;font-weight:700;color:var(--g800);margin-bottom:2px">Mật khẩu quản lý giao dịch</div>
@@ -1510,6 +1555,19 @@ input[type=date]:focus{border-color:var(--gl)}
 
 
 <!-- MODAL CẢNH BÁO SẮP HẾT HẠN -->
+<div class="modal center" id="modal-gui-loi">
+  <div class="modal-box center-box" style="max-width:360px">
+    <div style="font-size:15px;font-weight:800;text-align:center;color:var(--g800);margin-bottom:8px">🐞 Gửi lỗi cho nhà phát triển</div>
+    <div style="font-size:12.5px;color:var(--g600);margin-bottom:6px">Mô tả ngắn lỗi gặp phải (không bắt buộc):</div>
+    <textarea id="gl-note" maxlength="1500" rows="4" style="width:100%;box-sizing:border-box;padding:8px;border:1.5px solid var(--g200);border-radius:var(--r);font-family:inherit;font-size:13px" placeholder="VD: bấm Lưu phiếu mua thì báo lỗi..."></textarea>
+    <div id="gl-status" style="font-size:12.5px;margin:8px 0;min-height:18px;word-break:break-word"></div>
+    <button id="gl-copy" onclick="guiLoiSaoChep()" style="display:none;width:100%;padding:9px;margin-bottom:8px;background:var(--gb);color:var(--gd);border:1.5px solid var(--gp);border-radius:var(--r);font-weight:700;font-family:inherit;cursor:pointer">📋 Sao chép báo cáo</button>
+    <div class="cfm-btns">
+      <button class="cfm-btn n" onclick="closeM('modal-gui-loi')">Đóng</button>
+      <button class="cfm-btn y" id="gl-send" onclick="guiLoiQuetVaGui()">Quét &amp; gửi</button>
+    </div>
+  </div>
+</div>
 <div class="modal center" id="modal-warn-expiry">
   <div class="modal-box center-box" style="max-width:320px">
     <div style="font-size:40px;text-align:center;margin-bottom:10px" id="warn-expiry-icon">⚠️</div>
@@ -2139,7 +2197,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Hướng dẫn sử dụng</div>
-        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.3.7</div>
+        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.3.8</div>
       </div>
     </div>
 
@@ -2311,7 +2369,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Giới thiệu phần mềm</div>
-        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.3.7</div>
+        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.3.8</div>
       </div>
     </div>
 
@@ -7873,7 +7931,7 @@ function _sbRowsPayload() {
       // xuất bảng kê" đã lưu trước đó. Bổ sung khoá object mới sau này PHẢI khai báo default {} ở đây.
       val = (k === 'license_expiry') ? null
         : (k === 'kh_ids' || k === 'kh_role_manual' || k === 'mua_chot_moc' || k === 'ss_data' || k === 'kh_info' || k === 'bang_ke_info' || k === 'kh_pw' || k === 'co_so_xem') ? {}
-        : (k === 'admin_pw') ? '28082008'
+        : (k === 'admin_pw') ? ADMIN_PW_DEFAULT
         : (k === THANG_PW_SB_KEY) ? RESET_PW_DEFAULT
         : (k === 'kh_id_numeric_v1') ? null // cờ 1 lần — để trống (falsy) khi chưa có, KHÔNG được là [] (truthy sai)
         : [];
@@ -12363,12 +12421,9 @@ function syncLicenseOnConnect() {
   if (!localExpiry) {
     restoreLicenseFromDrive(function(data){
       if (data && data[_LSK]) {
-        MCS_LS.setItem(_LSK, data[_LSK]);
-        if(data.device_code) MCS_LS.setItem('device_code', data.device_code);
-        if(data.used_ext_codes) MCS_LS.setItem('used_ext_codes', data.used_ext_codes);
-        MCS_LS.removeItem('license_is_new');
-        updLicenseCountdown();
-        toast('☁️ Đã khôi phục thông tin bản quyền từ Drive!');
+        // v3.3.8: hạn dùng lấy từ MÁY CHỦ (mcs_lic_sync), không khôi phục từ Drive nữa (tránh sửa file trên Drive để tăng hạn)
+        if(data.device_code && !MCS_LS.getItem('device_code')) MCS_LS.setItem('device_code', data.device_code);
+        try { verifyLicenseAntiCheat(); } catch(e) {}
       } else {
         syncLicenseToDrive(function(){ MCS_LS.removeItem('license_is_new'); });
       }
@@ -12670,14 +12725,8 @@ function updBanHints() {
 // ══════════════════════════════════════════
 // HỆ THỐNG GIỚI HẠN THỜI GIAN SỬ DỤNG
 // ══════════════════════════════════════════
-// Mật khẩu gia hạn trực tiếp trên app = tiền tố + mã thiết bị (4 số) + tháng ngày HÔM NAY trên máy (MMDD),
-// VD máy 9465, ngày 24/10 → tiền tố + "9465" + "1024". Đổi theo từng máy và từng ngày; công cụ quản trị
-// tính sẵn mật khẩu hôm nay cho mã máy khách đọc. Thay cho mật khẩu cố định / mật khẩu quản trị trước đây.
-var _GH_PW_PREFIX = _dc('X1tDSl9TQ0o='); // tiền tố 8 số (đổi từ v3.1.3)
-function _matKhauGiaHanHomNay() {
-  var d = new Date();
-  return _GH_PW_PREFIX + getDeviceCode() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
-}
+// v3.3.8: mã gia hạn 6 số + mật khẩu gia hạn hôm nay (16 số) được kiểm tra TRÊN MÁY CHỦ (hàm mcs_lic_redeem) —
+// app không còn chứa khoá bí mật MG1 / tiền tố mật khẩu, không tự cộng ngày. Xem supabase/mcs-ban-quyen-gui-loi.sql.
 var _TD  = parseInt(_dc('Xg=='));  // _TD (mã hoá)
 var _LSK = _dc('AQoQFwMQFi0IGwMbHxo='); // localStorage key cho license expiry (mã hoá)
 var MS_PER_DAY = 24*60*60*1000;
@@ -12699,13 +12748,18 @@ function getLicenseExpiry() {
 // Số ngày còn lại theo mốc 0h:
 // Ngày cài = ngày 1: còn _TD ngày
 // Ngày tiếp theo: còn _TD-1 ngày ... Khi còn 0 ngày → hết hạn, khoá ngay
+// v3.3.8: đếm theo NGÀY GIỜ VIỆT NAM (như máy chủ). "Hôm nay" không lùi quá ngày máy chủ đã báo ở lần đồng bộ gần nhất
+// (chỉnh lùi đồng hồ điện thoại không được thêm ngày).
+var _VN_OFF = 7*60*60*1000;
+function _ngayVN(ms) { return Math.floor((ms + _VN_OFF) / MS_PER_DAY); }
+function _homNayVN() {
+  var t = _ngayVN(Date.now());
+  var sv = parseInt(MCS_LS.getItem('lic_server_today') || '0');
+  if (sv > 0) t = Math.max(t, _ngayVN(sv));
+  return t;
+}
 function getRemainingDays() {
-  var expiry = getLicenseExpiry();
-  var now = new Date();
-  var startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  var expiryDateObj = new Date(expiry);
-  var startOfExpiryDay = new Date(expiryDateObj.getFullYear(), expiryDateObj.getMonth(), expiryDateObj.getDate()).getTime();
-  return Math.round((startOfExpiryDay - startOfToday) / MS_PER_DAY);
+  return _ngayVN(getLicenseExpiry()) - _homNayVN();
 }
 
 function isLicenseExpired() {
@@ -12724,9 +12778,13 @@ function isLicenseExpired() {
 // Vân tay thiết bị — bỏ hết SỐ PHIÊN BẢN trong userAgent (Chrome/130.0.0.0, iPhone OS 17_5...) vì
 // Chrome tự cập nhật khoảng 4 tuần/lần: giữ số phiên bản thì vân tay đổi theo mỗi lần cập nhật → máy bị
 // coi là "máy mới" (thêm dòng trùng trên trang quản lý, lệnh admin gửi theo dòng cũ không tới được máy).
-function getDeviceFingerprint() { return _calcDeviceFingerprint(true); }
+function getDeviceFingerprint() {
+  // APK bản đầy đủ: mã máy theo ANDROID_ID (không đổi khi xoá dữ liệu app / cài lại) — chống reset hạn dùng
+  try { if (window.MCSAndroid && MCSAndroid.deviceFp) { var a = String(MCSAndroid.deviceFp()); if (/^[0-9a-z]{4,30}$/.test(a)) return 'fp_' + a; } } catch(e) {}
+  return _calcDeviceFingerprint(true);
+}
 // Công thức CŨ (còn số phiên bản) — chỉ dùng để tìm lại dòng device_trials cũ khi chuyển sang vân tay mới.
-function getLegacyDeviceFingerprint() { return _calcDeviceFingerprint(false); }
+function getLegacyDeviceFingerprint() { return window.MCSAndroid ? getDeviceFingerprint() : _calcDeviceFingerprint(false); }
 function _calcDeviceFingerprint(stable) {
   try {
     // Chuẩn hoá kích thước màn hình theo cạnh lớn/nhỏ (KHÔNG phân biệt xoay dọc/ngang) —
@@ -12753,127 +12811,106 @@ function _calcDeviceFingerprint(stable) {
   } catch(e) { return 'fp_unknown'; }
 }
 
-function _pushTrialToServer(fp, expiry) {
-  if (!sbClient) return;
-  // Dùng .then(null, fn) thay vì .catch(fn) — trên 1 số phiên bản trình duyệt/WebView iOS (Safari),
-  // object trả về trực tiếp từ .upsert() chỉ có sẵn .then(), CHƯA CHẮC có sẵn .catch() (chỉ khi đã
-  // gọi qua .then() trước thì kết quả mới chắc chắn là Promise thật có .catch()) — gọi .catch() ngay
-  // sau .upsert() như trước đây gây lỗi "catch is not a function" trên các máy đó.
-  sbClient.from('device_trials').upsert(
-    [{ fingerprint: fp, license_expiry: expiry, updated_at: new Date().toISOString() }],
-    { onConflict: 'fingerprint' }
-  ).then(null, function(){});
-}
-
+// v3.3.8: app KHÔNG còn đọc / ghi thẳng bảng device_trials (khoá anon đã bị chặn) — chỉ gọi hàm mcs_lic_sync trên máy chủ.
+// Hạn dùng trên MÁY CHỦ là đúng (kể cả nhỏ hơn trên máy: lệnh "bớt ngày" của trang quản lý). Máy chủ chưa chạy file SQL
+// (hàm chưa có, lỗi 404) → giữ hạn trên máy như trước; máy mới / đã hết hạn được dùng thử 3 ngày trên máy (1 lần).
+var _licMode = '';          // 'server' | 'local' | 'net' | ''
 var _antiCheatInFlight = false;
 var _verifyAgain = false;
 var _lastVerifyAt = 0;
-// App để mở/chạy nền lâu ngày (nhất là bản APK) thì vẫn nhận lệnh admin: mỗi lần mở lại app, nếu lần xác
-// minh gần nhất đã quá 10 phút thì xác minh lại (áp dụng thêm/bớt ngày, đặt lại mật khẩu từ trang quản lý).
+var _verifyWaiters = [];
 document.addEventListener('visibilitychange', function(){
   if (document.visibilityState === 'visible' && _lastVerifyAt && !_antiCheatInFlight && Date.now() - _lastVerifyAt > 10*60000) {
     try { verifyLicenseAntiCheat(); } catch(e){}
   }
 });
-function verifyLicenseAntiCheat() {
-  // KHÔNG kiểm tra navigator.onLine ở đây nữa — cờ này không đáng tin cậy trên nhiều
-  // trình duyệt/WebView Android (có thể báo sai "offline" ngay lúc app vừa mở, dù mạng vẫn
-  // tốt), khiến hàm này ÂM THẦM không chạy gì cả và "Trạng thái đồng bộ máy này" mãi mãi kẹt ở
-  // "Chưa từng chạy" dù có mạng đầy đủ. Cứ để hàm thử gọi thật — nếu thật sự mất mạng thì nhánh
-  // catch() bên dưới sẽ tự báo lỗi + tự thử lại, không còn im lặng không rõ nguyên nhân nữa.
-  if (!sbClient) { setTimeout(verifyLicenseAntiCheat, 1500); return; }
-  // CHỈ CHẠY 1 LƯỢT MỘT LÚC: lúc mở app hàm này được gọi gần như cùng lúc từ nhiều nơi (kiểm tra bản quyền,
-  // khôi phục phiên Supabase...). Trước đây 2 lượt chạy song song: lượt 1 áp dụng lệnh "bớt ngày" của admin,
-  // lượt 2 vẫn cầm hạn dùng CŨ đọc từ trước (cao hơn), thấy lệnh admin đã đánh dấu áp dụng nên bỏ qua, rồi
-  // đẩy ngược hạn dùng cũ lên máy chủ → lần mở app sau hạn dùng nhảy về lại số cũ. Nay lượt gọi trùng chỉ
-  // hẹn chạy lại 1 lần sau khi lượt đang chạy xong.
+function _licDeviceName() {
+  try { if (window.MCSAndroid && MCSAndroid.deviceName) return String(MCSAndroid.deviceName()); } catch(e) {}
+  var ua = navigator.userAgent || '';
+  var m = ua.match(/\(([^)]*)\)/);
+  return (m ? m[1] : ua).slice(0, 110);
+}
+function _licAppVer() { try { return (document.title.match(/v(\d+\.\d+\.\d+)/) || [])[1] || ''; } catch(e) { return ''; } }
+function _isRpcMissing(err, status) {
+  return status === 404 || (err && (err.code === 'PGRST202' || err.code === '42883' || /Could not find the function/i.test(err.message || '')));
+}
+function _apDungHanMoi(expiry) {
+  var localExpiry = parseInt(MCS_LS.getItem(_LSK) || '0');
+  if (expiry !== localExpiry) MCS_LS.setItem(_LSK, String(expiry));
+  if (getRemainingDays() > 0) MCS_LS.removeItem('license_is_new');
+  updLicenseCountdown();
+  if (isLicenseExpired()) applyLicenseLock(); else applyLicenseUnlock();
+}
+function verifyLicenseAntiCheat(cb) {
+  if (typeof cb === 'function') _verifyWaiters.push(cb);
+  if (!sbClient) { setTimeout(function(){ verifyLicenseAntiCheat(); }, 1500); return; }
   if (_antiCheatInFlight) { _verifyAgain = true; return; }
   _antiCheatInFlight = true;
   _lastVerifyAt = Date.now();
   var fp = getDeviceFingerprint(), legacyFp = getLegacyDeviceFingerprint();
-  function _verifyDone() {
+  function _verifyDone(kq) {
     _antiCheatInFlight = false;
-    if (_verifyAgain) { _verifyAgain = false; setTimeout(verifyLicenseAntiCheat, 0); }
+    var w = _verifyWaiters; _verifyWaiters = [];
+    w.forEach(function(f){ try { f(kq); } catch(e) {} });
+    if (_verifyAgain) { _verifyAgain = false; setTimeout(function(){ verifyLicenseAntiCheat(); }, 0); }
   }
-  sbClient.from('device_trials').select('fingerprint,license_expiry,admin_override_expiry,admin_override_at,pw_reset_at').in('fingerprint', fp === legacyFp ? [fp] : [fp, legacyFp]).then(function(res) {
-    if (res.error) { _verifyDone(); syncClientRegistry(); return; } // lỗi mạng/bảng chưa có -> bỏ qua, không chặn người dùng
-    // Đọc hạn dùng trên máy NGAY LÚC CÓ KẾT QUẢ (không phải lúc bắt đầu gọi) để luôn là giá trị mới nhất
-    var localExpiry = parseInt(MCS_LS.getItem(_LSK) || '0');
-    var all = res.data || [];
-    var rows = all.filter(function(r){ return r.fingerprint === fp; });
-    var migrateFrom = null;
-    if (!rows.length) {
-      // Chuyển từ vân tay cũ (còn số phiên bản Chrome) sang vân tay mới: lấy dữ liệu của dòng cũ
-      rows = all.filter(function(r){ return r.fingerprint === legacyFp; });
-      if (rows.length) migrateFrom = rows[0];
-    }
-    if (rows.length) {
-      var row = rows[0];
-      var remoteExpiry = parseInt(row.license_expiry) || 0;
-      var finalExpiry = Math.max(localExpiry, remoteExpiry);
-
-      // Admin đã xem/thêm/bớt ngày sử dụng trực tiếp từ công cụ quản trị →
-      // áp dụng ĐÚNG giá trị admin đặt (kể cả khi THẤP HƠN hạn hiện có trên máy,
-      // bỏ qua logic "luôn lấy hạn lớn hơn" chỉ riêng trong trường hợp này).
-      // Chỉ áp dụng 1 LẦN cho mỗi lệnh của admin (so sánh mốc thời gian đã áp dụng
-      // gần nhất) để không chặn các lượt gia hạn hợp lệ sau đó của khách.
-      if (row.admin_override_at && (row.admin_override_expiry !== null && row.admin_override_expiry !== undefined)) {
-        var lastApplied = MCS_LS.getItem('admin_override_applied_at') || '';
-        if (row.admin_override_at !== lastApplied) {
-          var ovExpiry = parseInt(row.admin_override_expiry) || 0;
-          // Hạn trên máy chủ đã LỚN HƠN giá trị lệnh admin → lệnh này đã được áp dụng từ trước rồi khách mới
-          // gia hạn thêm (VD: máy vừa xoá dữ liệu duyệt web nên mất mốc đã áp dụng) → chỉ ghi nhận, không áp
-          // dụng lại (nếu áp dụng lại sẽ làm mất số ngày khách đã gia hạn hợp lệ sau đó).
-          if (remoteExpiry <= ovExpiry) {
-            finalExpiry = ovExpiry;
-            var _ovStart = new Date(); _ovStart.setHours(0,0,0,0);
-            var _baseLocal = localExpiry > _ovStart.getTime() ? localExpiry : _ovStart.getTime();
-            _ghiNhanGiaHan(Math.round((ovExpiry - _baseLocal) / MS_PER_DAY), 'lệnh từ trang quản lý');
-          }
-          MCS_LS.setItem('admin_override_applied_at', row.admin_override_at);
+  var args = { p_fp: fp, p_dc: getDeviceCode(), p_name: _licDeviceName(), p_ver: _licAppVer(), p_legacy: legacyFp !== fp ? legacyFp : null };
+  sbClient.rpc('mcs_lic_sync', args).then(function(res) {
+    if (res.error || !res.data) {
+      if (_isRpcMissing(res.error, res.status)) {
+        // Nhà phát triển chưa chạy file SQL mới → giữ cách cũ trên máy, máy mới / hết hạn dùng thử 3 ngày (1 lần)
+        _licMode = 'local';
+        if (isLicenseExpired() && !MCS_LS.getItem('lic_local_trial')) {
+          MCS_LS.setItem('lic_local_trial', '1');
+          var t0 = new Date(); t0.setHours(0,0,0,0);
+          _apDungHanMoi(t0.getTime() + 3*MS_PER_DAY);
         }
+        MCS_LS.setItem('registry_sync_debug', '⚠️ Máy chủ chưa cài bản quyền mới (chưa chạy file SQL) — dùng hạn trên máy');
+        _verifyDone('local'); syncClientRegistry(); return;
       }
-
-      if (finalExpiry !== localExpiry) {
-        MCS_LS.setItem(_LSK, String(finalExpiry));
-        MCS_LS.removeItem('license_is_new');
-        updLicenseCountdown();
-        if (isLicenseExpired()) applyLicenseLock(); else applyLicenseUnlock();
-      }
-      if (migrateFrom) {
-        // Tạo dòng theo vân tay mới, mang theo các mốc lệnh admin để không bị áp dụng lại lần nữa
-        var mig = { fingerprint: fp, license_expiry: finalExpiry, updated_at: new Date().toISOString(),
-          admin_override_expiry: migrateFrom.admin_override_expiry, admin_override_at: migrateFrom.admin_override_at,
-          pw_reset_at: migrateFrom.pw_reset_at };
-        sbClient.from('device_trials').upsert([mig], { onConflict: 'fingerprint' }).then(function(r2){
-          if (r2 && r2.error) _pushTrialToServer(fp, finalExpiry); // không ghi được các cột lệnh admin → ít nhất giữ hạn dùng
-        }, function(){ _pushTrialToServer(fp, finalExpiry); });
-      } else if (finalExpiry > remoteExpiry) _pushTrialToServer(fp, finalExpiry);
-
-      // Admin đặt lại "Mật khẩu quản lý giao dịch" từ xa (không cần biết mật
-      // khẩu cũ) → khi máy phát hiện lệnh mới (khác mốc đã áp dụng gần nhất),
-      // tự đổi mật khẩu về mặc định và báo cho người dùng biết.
-      if (row.pw_reset_at) {
-        var lastPwReset = MCS_LS.getItem('pw_reset_applied_at') || '';
-        if (row.pw_reset_at !== lastPwReset) {
-          try { setThangPW(RESET_PW_DEFAULT); } catch(e) {}
-          MCS_LS.setItem('pw_reset_applied_at', row.pw_reset_at);
-          try { toast('🔐 Mật khẩu quản lý giao dịch đã được đặt lại về mặc định'); } catch(e) {}
-        }
-      }
-    } else {
-      // Máy hoàn toàn mới trên server -> đăng ký lần đầu
-      _pushTrialToServer(fp, localExpiry || getLicenseExpiry());
+      _licMode = 'net';
+      var msg = (res.error && res.error.message) || 'không rõ';
+      MCS_LS.setItem('registry_sync_debug', '❌ Lỗi kiểm tra bản quyền lúc ' + new Date().toLocaleTimeString('vi-VN') + ' (' + msg + ') — sẽ tự thử lại');
+      logSyncError(msg, 'verifyLicenseAntiCheat (mcs_lic_sync)');
+      if (typeof updRegistryDebugLine === 'function') updRegistryDebugLine();
+      _verifyDone('net');
+      setTimeout(function(){ verifyLicenseAntiCheat(); }, 20000);
+      return;
     }
-    _verifyDone();
+    var d = res.data;
+    if (d.error) { _licMode = 'net'; logSyncError('mcs_lic_sync: ' + d.error, 'verifyLicenseAntiCheat'); _verifyDone('net'); syncClientRegistry(); return; }
+    _licMode = 'server';
+    if (d.today) MCS_LS.setItem('lic_server_today', String(d.today));
+    if (d.device_code && /^\d{4}$/.test(d.device_code) && d.device_code !== MCS_LS.getItem('device_code')) {
+      MCS_LS.setItem('device_code', d.device_code); // mã thiết bị máy chủ đã ghi nhận cho máy này (không đổi được)
+    }
+    var expiry = parseInt(d.license_expiry) || 0;
+    // Lệnh "Thêm / bớt ngày" từ trang quản lý (chỉ để ghi nhận lịch sử — hạn dùng máy chủ đã là giá trị mới)
+    if (d.admin_override_at && d.admin_override_at !== (MCS_LS.getItem('admin_override_applied_at') || '')) {
+      if (MCS_LS.getItem('admin_override_applied_at') !== null || parseInt(MCS_LS.getItem(_LSK) || '0') !== expiry) {
+        var oldE = parseInt(MCS_LS.getItem(_LSK) || '0'), base = Math.max(oldE, (_homNayVN() * MS_PER_DAY) - _VN_OFF);
+        _ghiNhanGiaHan(Math.round((expiry - base) / MS_PER_DAY), 'lệnh từ trang quản lý');
+      }
+      MCS_LS.setItem('admin_override_applied_at', d.admin_override_at);
+    }
+    _apDungHanMoi(expiry);
+    if (d.pw_reset_at) {
+      var lastPwReset = MCS_LS.getItem('pw_reset_applied_at') || '';
+      if (d.pw_reset_at !== lastPwReset) {
+        try { setThangPW(RESET_PW_DEFAULT); } catch(e) {}
+        MCS_LS.setItem('pw_reset_applied_at', d.pw_reset_at);
+        try { toast('🔐 Mật khẩu quản lý giao dịch đã được đặt lại về mặc định'); } catch(e) {}
+      }
+    }
+    _verifyDone('server');
     syncClientRegistry();
-  }).catch(function(e) {
-    _verifyDone();
-    // Báo rõ lý do thay vì im lặng, và tự thử lại sau — tránh kẹt mãi ở "Chưa từng chạy"
+  }, function(e) {
+    _licMode = 'net';
     MCS_LS.setItem('registry_sync_debug', '❌ Lỗi kết nối lúc ' + new Date().toLocaleTimeString('vi-VN') + ' (' + (e && e.message ? e.message : 'không rõ') + ') — sẽ tự thử lại');
-    logSyncError((e && e.message) || 'Lỗi kết nối không rõ', 'verifyLicenseAntiCheat .catch() (device_trials select)');
+    logSyncError((e && e.message) || 'Lỗi kết nối không rõ', 'verifyLicenseAntiCheat (mcs_lic_sync)');
     if (typeof updRegistryDebugLine === 'function') updRegistryDebugLine();
-    setTimeout(verifyLicenseAntiCheat, 20000);
+    _verifyDone('net');
+    setTimeout(function(){ verifyLicenseAntiCheat(); }, 20000);
   });
 }
 
@@ -13037,8 +13074,6 @@ function openGiaHan() {
 // Phiên bản thuật toán mã gia hạn - chỉ đổi khi công thức tính mã thay đổi
 // (KHÔNG đổi theo version chung của app)
 var EXT_ALGO_VERSION = 'MG1';
-var EXT_SECRET = 'MuCaoSuTai0987656701-K7xQ2026Pro';
-
 // Mã thiết bị: 4 số ngẫu nhiên, sinh 1 lần khi cài, không đổi
 function getDeviceCode() {
   var dc = MCS_LS.getItem('device_code');
@@ -13054,36 +13089,6 @@ function hashStr(s) {
   var h = 0;
   for (var i=0; i<s.length; i++) h = ((h<<5)-h+s.charCodeAt(i))|0;
   return Math.abs(h);
-}
-
-// Dòng khoá (keystream) 3 số - phụ thuộc Mã thiết bị
-function getKeystream(deviceCode) {
-  return hashStr(deviceCode + '|' + EXT_SECRET) % 1000;
-}
-// Checksum 3 số - phụ thuộc Mã thiết bị + số ngày
-function getChecksum(deviceCode, days) {
-  return hashStr(deviceCode + '|' + String(days).padStart(3,'0') + '|' + EXT_SECRET + '|chk') % 1000;
-}
-
-// Sinh mã 6 số: 3 số đầu = checksum, 3 số sau = số ngày đã mã hoá (cộng với keystream)
-function genExtCode(deviceCode, days) {
-  var K = getKeystream(deviceCode);
-  var encDays = (days + K) % 1000;
-  var chk = getChecksum(deviceCode, days);
-  return String(chk).padStart(3,'0') + String(encDays).padStart(3,'0');
-}
-
-// Giải mã: trả về số ngày nếu hợp lệ (đúng máy), null nếu sai. Không phụ thuộc ngày tháng.
-function decodeExtCode(deviceCode, code) {
-  if (!/^\d{6}$/.test(code)) return null;
-  var chkPart = parseInt(code.substring(0,3),10);
-  var encDaysPart = parseInt(code.substring(3,6),10);
-  var K = getKeystream(deviceCode);
-  var days = ((encDaysPart - K) % 1000 + 1000) % 1000;
-  if (days < 1) return null;
-  var expectedChk = getChecksum(deviceCode, days);
-  if (expectedChk !== chkPart) return null;
-  return days;
 }
 
 // Lần gia hạn gần nhất của RIÊNG máy này (mọi cách: mã 6 số, mật khẩu gia hạn, mật khẩu quản trị trên app,
@@ -13116,18 +13121,17 @@ function isExtCodeUsed(code) {
   return getUsedExtCodes().indexOf(code) !== -1;
 }
 
-// Khi nhập mật khẩu: chỉ mở khoá ô "số ngày" khi gõ đúng mật khẩu cố định 8 số
+// Mật khẩu gia hạn hôm nay = 16 số (máy chủ kiểm tra) → hiện ô số ngày (có thể âm để bớt)
+function _laMatKhauGiaHan(pw) { return /^\d{16}$/.test(pw); }
 function onGhPwInput() {
   var errEl = document.getElementById('gh-err');
   if(errEl) errEl.style.display='none';
-  var pw = document.getElementById('gh-pw-input').value.trim();
+  var pw = document.getElementById('gh-pw-input').value.replace(/\s/g,'');
   var daysEl = document.getElementById('gh-days-input');
   var adjHint = document.getElementById('gh-adj-hint');
   var btn = document.getElementById('gh-btn-luu');
-
-  if (pw === _matKhauGiaHanHomNay()) {
-    // Mật khẩu gia hạn hôm nay của máy này → nhập số ngày, có thể âm để bớt
-    if(daysEl){ daysEl.style.display='block'; daysEl.disabled=false; daysEl.placeholder='Số ngày (VD: 20 hoặc -5)'; daysEl.value=''; }
+  if (_laMatKhauGiaHan(pw)) {
+    if(daysEl && daysEl.style.display!=='block'){ daysEl.style.display='block'; daysEl.disabled=false; daysEl.placeholder='Số ngày (VD: 20 hoặc -5)'; daysEl.value=''; }
     if(adjHint) adjHint.style.display='block';
     if(btn) btn.textContent='Áp dụng';
   } else {
@@ -13146,85 +13150,164 @@ function doGiaHan() {
   }
 }
 
-function _doGiaHanInner() {
-  var pw = document.getElementById('gh-pw-input').value.trim();
+var _ghDangGui = false;
+function _ghHHmm(ms) { var d = new Date(ms); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function _ghLoi(msg) {
   var errEl = document.getElementById('gh-err');
-  var days = 0;
-  var isExtCode = false;
-  var isAdj = false; // điều chỉnh +/-
-
-  if (pw === _matKhauGiaHanHomNay()) {
-    // Mật khẩu gia hạn hôm nay của máy này → điều chỉnh +/- ngày từ gh-days-input
-    var adjStr = (document.getElementById('gh-days-input').value||'').trim();
-    var adjDays = parseInt(adjStr);
-    if (isNaN(adjDays) || adjDays === 0) {
-      toast('⚠️ Nhập số ngày cần điều chỉnh (VD: 20 hoặc -5)');
-      return;
-    }
-    var currentExpiry = getLicenseExpiry();
-    var expDateObj = new Date(currentExpiry);
-    var expDay = new Date(expDateObj.getFullYear(), expDateObj.getMonth(), expDateObj.getDate()).getTime();
-    var newExpiry = expDay + adjDays * MS_PER_DAY;
-    var nowD = new Date();
-    var startOfToday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()).getTime();
-    if (newExpiry < startOfToday) {
-      toast('⚠️ Không thể đặt ngày hết hạn trước hôm nay!');
-      return;
-    }
-    try { MCS_LS.setItem(_LSK, String(newExpiry)); } catch(e) {}
-    try { MCS_LS.removeItem('license_is_new'); } catch(e) {}
-    closeM('modal-gia-han');
-    toast('✅ Đã ' + (adjDays>0?'thêm '+adjDays:'bớt '+Math.abs(adjDays)) + ' ngày. Còn lại: ' + getRemainingDays() + ' ngày');
-    try { updLicenseCountdown(); } catch(e) {}
-    try { _pushTrialToServer(getDeviceFingerprint(), newExpiry); } catch(e) {}
-    _ghiNhanGiaHan(adjDays, 'mật khẩu gia hạn trên app');
-    try { autoSync(); } catch(e) {}
-    try { checkLicenseOnLoad(); } catch(e) {}
-    return;
-
-  } else if (/^\d{6}$/.test(pw)) {
-    // Mã gia hạn 6 số theo máy
-    if (isExtCodeUsed(pw)) {
-      errEl.textContent = '⛔ Mã này đã được sử dụng!';
-      errEl.style.display = 'block';
-      return;
-    }
-    var deviceCode = getDeviceCode();
-    var decoded = decodeExtCode(deviceCode, pw);
-    if (decoded === null) {
-      errEl.textContent = '❌ Mã không đúng!';
-      errEl.style.display = 'block';
-      return;
-    }
-    days = decoded;
-    isExtCode = true;
-
-  } else {
-    errEl.textContent = '❌ Mật khẩu không đúng!';
-    errEl.style.display = 'block';
+  if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; } else toast(msg);
+}
+// Thông báo cho từng kết quả máy chủ trả về (dùng chung cho bài thử)
+function _ghThongBaoLoi(d) {
+  switch (d && d.error) {
+    case 'bad':    return (d.left > 0) ? '❌ Mã không đúng! (còn ' + d.left + ' lần thử)' : '⛔ Nhập sai quá nhiều lần — thử lại sau ' + _ghHHmm(Date.now() + 30*60000);
+    case 'locked': return '⛔ Nhập sai quá nhiều lần — thử lại sau ' + _ghHHmm(d.until || (Date.now() + 30*60000));
+    case 'used':   return '⛔ Mã này đã được sử dụng!';
+    case 'days':   return '⚠️ Nhập số ngày cần điều chỉnh (VD: 20 hoặc -5)';
+    case 'past':   return '⚠️ Không thể đặt ngày hết hạn trước hôm nay!';
+    case 'format': return '❌ Mã không đúng!';
+    case 'nokey':  return '⚠️ Máy chủ chưa cài khoá bản quyền — vui lòng báo nhà phát triển';
+    case 'norow':  return '📶 Cần kết nối mạng để nhập mã gia hạn';
+    default:       return '⚠️ Không gia hạn được (' + ((d && d.error) || 'không rõ') + ')';
+  }
+}
+function _doGiaHanInner() {
+  if (_ghDangGui) return;
+  var pw = document.getElementById('gh-pw-input').value.replace(/\s/g,'');
+  var days = null;
+  if (_laMatKhauGiaHan(pw)) {
+    days = parseInt((document.getElementById('gh-days-input').value||'').trim());
+    if (isNaN(days) || days === 0) { toast('⚠️ Nhập số ngày cần điều chỉnh (VD: 20 hoặc -5)'); return; }
+  } else if (!/^\d{6}$/.test(pw)) {
+    _ghLoi('❌ Mã không đúng!');
     return;
   }
-
-  // Gia hạn thêm days ngày tính theo mốc 0h
-  var currentExpiry2 = getLicenseExpiry();
-  var now2 = new Date();
-  var startOfToday2 = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()).getTime();
-  var rawBase = getRemainingDays() > 0 ? currentExpiry2 : startOfToday2;
-  var baseDateObj = new Date(rawBase);
-  var baseDay = new Date(baseDateObj.getFullYear(), baseDateObj.getMonth(), baseDateObj.getDate()).getTime();
-  var newExpiry2 = baseDay + days * MS_PER_DAY;
-  try { MCS_LS.setItem(_LSK, String(newExpiry2)); } catch(e) {}
-  try { MCS_LS.removeItem('license_is_new'); } catch(e) {}
-  if (isExtCode) { try { markExtCodeUsed(pw); } catch(e) {} }
-  _ghiNhanGiaHan(days, 'mã gia hạn ' + pw);
-  closeM('modal-gia-han');
-  toast('✅ Đã gia hạn thêm ' + days + ' ngày!');
-  try { updLicenseCountdown(); } catch(e) {}
-  try { _pushTrialToServer(getDeviceFingerprint(), newExpiry2); } catch(e) {}
-  try { autoSync(); } catch(e) {}
-  try { checkLicenseOnLoad(); } catch(e) {}
+  if (!sbClient || (typeof navigator.onLine === 'boolean' && navigator.onLine === false)) { _ghLoi('📶 Cần kết nối mạng để nhập mã gia hạn'); return; }
+  var btn = document.getElementById('gh-btn-luu'), oldTxt = btn ? btn.textContent : '';
+  _ghDangGui = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra...'; }
+  function xong() { _ghDangGui = false; if (btn) { btn.disabled = false; btn.textContent = oldTxt; } }
+  function goi(lanThu) {
+    sbClient.rpc('mcs_lic_redeem', { p_fp: getDeviceFingerprint(), p_code: pw, p_days: days }).then(function(res) {
+      if (res.error || !res.data) {
+        xong();
+        if (_isRpcMissing(res.error, res.status)) _ghLoi('⚠️ Máy chủ chưa cập nhật bản quyền mới — vui lòng báo nhà phát triển');
+        else _ghLoi('📶 Cần kết nối mạng để nhập mã gia hạn');
+        return;
+      }
+      var d = res.data;
+      if (d.error === 'norow' && !lanThu) { verifyLicenseAntiCheat(function(){ goi(1); }); return; } // máy chưa đăng ký trên máy chủ
+      xong();
+      if (!d.ok) { _ghLoi(_ghThongBaoLoi(d)); return; }
+      MCS_LS.setItem('lic_server_today', String(Date.now()));
+      _apDungHanMoi(parseInt(d.license_expiry) || 0);
+      if (days === null) { try { markExtCodeUsed(pw); } catch(e) {} }
+      _ghiNhanGiaHan(d.days, days === null ? 'mã gia hạn ' + pw : 'mật khẩu gia hạn trên app');
+      closeM('modal-gia-han');
+      toast(days === null ? '✅ Đã gia hạn thêm ' + d.days + ' ngày!' : '✅ Đã ' + (d.days>0?'thêm '+d.days:'bớt '+Math.abs(d.days)) + ' ngày. Còn lại: ' + getRemainingDays() + ' ngày');
+      try { autoSync(); } catch(e) {}
+      try { checkLicenseOnLoad(); } catch(e) {}
+    }, function() { xong(); _ghLoi('📶 Cần kết nối mạng để nhập mã gia hạn'); });
+  }
+  goi(0);
 }
 
+
+
+// ══════════════════════════════════════════
+// v3.3.8: GỬI LỖI CHO NHÀ PHÁT TRIỂN — quét lỗi (đúng 4 bước "Kiểm tra lỗi ngay") + gộp nhật ký → bảng mcs_bug_reports
+// (khoá anon chỉ GHI được, không đọc được báo lỗi của máy khác). Chống bấm liên tục: 1 phút / lần.
+// ══════════════════════════════════════════
+var _glBaoCao = '', _glDangGui = false;
+function openGuiLoi() {
+  var n = document.getElementById('gl-note'); if (n) n.value = '';
+  var st = document.getElementById('gl-status'); if (st) { st.textContent = ''; st.style.color = ''; }
+  var cp = document.getElementById('gl-copy'); if (cp) cp.style.display = 'none';
+  swapM('modal-settings', 'modal-gui-loi');
+}
+function _glFmt(t) { try { return new Date(t).toLocaleString('vi-VN'); } catch(e) { return String(t); } }
+function _glSoanBaoCao(note, ketQuaQuet) {
+  var L = [];
+  var ver = _licAppVer();
+  L.push('=== BÁO LỖI GỬI NHÀ PHÁT TRIỂN — Mủ Cao Su Pro ' + ver + (window.MCSAndroid ? ' (APK)' : ' (web)') + ' ===');
+  L.push('Thời gian: ' + _glFmt(Date.now()));
+  L.push('Mã thiết bị: ' + getDeviceCode() + ' · Mã máy: ' + getDeviceFingerprint());
+  L.push('Máy: ' + _licDeviceName());
+  try { if (window.MCSAndroid && MCSAndroid.appInfo) L.push('APK: ' + MCSAndroid.appInfo()); } catch(e) {}
+  L.push('Trình duyệt: ' + navigator.userAgent);
+  try { L.push('Hạn sử dụng: còn ' + getRemainingDays() + ' ngày (đến ' + new Date(getLicenseExpiry()).toLocaleDateString('vi-VN') + ') · chế độ: ' + (_licMode || '?')); } catch(e) {}
+  try { L.push('Đồng bộ: ' + getSyncProvider() + ' · ' + (MCS_LS.getItem('registry_sync_debug') || '')); } catch(e) {}
+  L.push('Mô tả của người dùng: ' + (note || '(không có)'));
+  L.push('');
+  L.push('--- Kết quả quét lỗi mới nhất ---');
+  L.push(ketQuaQuet);
+  L.push('');
+  L.push('--- Toàn bộ nhật ký lỗi hệ thống (mới nhất ở trên) ---');
+  _getErrorLog().slice().reverse().forEach(function(e) { L.push('[' + _glFmt(e.time) + '] ' + e.code + ' · ' + e.message + (e.detail ? ' · ' + e.detail : '')); });
+  L.push('');
+  L.push('--- Toàn bộ nhật ký lỗi đồng bộ (mới nhất ở trên) ---');
+  _getSyncLog().slice().reverse().forEach(function(e) { L.push('[' + _glFmt(e.time) + '] ' + e.code + ' · ' + e.message + (e.detail ? ' · ' + e.detail : '')); });
+  try { if (window.MCSAndroid && MCSAndroid.nativeLog) { L.push(''); L.push('--- Nhật ký APK (mới nhất ở trên) ---'); L.push(String(MCSAndroid.nativeLog())); } } catch(e) {}
+  return L.join('\n').slice(0, 250000);
+}
+function guiLoiQuetVaGui() {
+  if (_glDangGui) return;
+  var st = document.getElementById('gl-status'), cp = document.getElementById('gl-copy'), btn = document.getElementById('gl-send');
+  function bao(msg, mau) { if (st) { st.textContent = msg; st.style.color = mau || ''; } }
+  var lan = parseInt(MCS_LS.getItem('bug_last_sent') || '0');
+  if (Date.now() - lan < 60000) { bao('⏳ Vừa gửi xong — chờ ' + Math.ceil((60000 - (Date.now() - lan)) / 1000) + ' giây rồi gửi lại.', '#b45309'); return; }
+  var note = ((document.getElementById('gl-note') || {}).value || '').trim().slice(0, 1500);
+  _glDangGui = true; if (btn) btn.disabled = true;
+  bao('🔍 Đang quét lỗi...');
+  _runProgressSteps('__no_progress_bar_for_auto_check__', _getErrorCheckSteps(), function(results) {
+    var kq = [];
+    results.forEach(function(r, i) { kq.push('Bước ' + (i + 1) + ': ' + (r && r.ok === false ? '❌ ' + r.type + ' — ' + r.msg : '✅ OK')); });
+    _glBaoCao = _glSoanBaoCao(note, kq.join('\n'));
+    bao('📤 Đang gửi...');
+    function xong(ok, msg) {
+      _glDangGui = false; if (btn) btn.disabled = false;
+      bao(msg, ok ? '#15803d' : '#b91c1c');
+      if (cp) cp.style.display = ok ? 'none' : 'block';
+      logSyncError('[Gửi lỗi] ' + msg, '');
+    }
+    if (!sbClient) { xong(false, '❌ Không kết nối được máy chủ — bấm "Sao chép báo cáo" để gửi tay.'); return; }
+    var row = { fingerprint: getDeviceFingerprint(), device_code: getDeviceCode(), device_name: _licDeviceName(), app_version: _licAppVer(), note: note, report: _glBaoCao };
+    sbClient.from('mcs_bug_reports').insert([row]).then(function(res) {
+      if (!res.error && res.status >= 200 && res.status < 300) { MCS_LS.setItem('bug_last_sent', String(Date.now())); xong(true, '✅ Đã gửi — cảm ơn bạn! Nhà phát triển sẽ xem và sửa sớm.'); return; }
+      if (res.status === 404 || (res.error && (res.error.code === '42P01' || res.error.code === 'PGRST205'))) xong(false, '❌ Chưa gửi được: nhà phát triển chưa tạo bảng báo lỗi. Bấm "Sao chép báo cáo" để gửi tay.');
+      else if (!res.status) xong(false, '❌ Không kết nối được máy chủ — bấm "Sao chép báo cáo" để gửi tay.');
+      else xong(false, '❌ Máy chủ từ chối (' + res.status + (res.error ? ' ' + res.error.message : '') + ') — bấm "Sao chép báo cáo" để gửi tay.');
+    }, function() { xong(false, '❌ Không kết nối được máy chủ — bấm "Sao chép báo cáo" để gửi tay.'); });
+  });
+}
+function guiLoiSaoChep() {
+  var t = _glBaoCao || '';
+  function ok() { toast('📋 Đã sao chép báo cáo — dán vào Zalo / tin nhắn gửi nhà phát triển'); }
+  try { if (window.MCSAndroid && MCSAndroid.copyText) { MCSAndroid.copyText(t); ok(); return; } } catch(e) {}
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ _glCopyCu(t); ok(); });
+  else { _glCopyCu(t); ok(); }
+}
+function _glCopyCu(t) { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e) {} ta.remove(); }
+
+// ══════════════════════════════════════════
+// v3.3.8: APK bản đầy đủ (cầu nối window.MCSAndroid) — mục "Cập nhật app" trong Cài đặt
+// ══════════════════════════════════════════
+function apkCheckUpdate() { try { MCSAndroid.checkUpdate(); } catch(e) {} setTimeout(apkUpdateRefresh, 300); }
+function apkUpdateRefresh() {
+  if (!window.MCSAndroid) return;
+  var st = document.getElementById('apk-update-status'), b = document.getElementById('apk-update-btn');
+  try {
+    if (st) st.textContent = MCSAndroid.updateStatus() || '—';
+    var r = MCSAndroid.updateReady();
+    if (b) { b.textContent = r ? '⬇ Cập nhật ngay (bản ' + r + ')' : 'Kiểm tra cập nhật'; b.style.color = r ? '#15803d' : ''; }
+  } catch(e) {}
+}
+window.mcsApkUpdateChanged = apkUpdateRefresh;   // APK gọi khi trạng thái cập nhật đổi
+(function(){
+  if (!window.MCSAndroid) return;
+  var box = document.getElementById('apk-update-box'); if (box) box.style.display = 'block';
+  setInterval(function(){ var m = document.getElementById('modal-settings'); if (m && m.classList.contains('show')) apkUpdateRefresh(); }, 2000);
+  apkUpdateRefresh();
+})();
 
 // ── ĐỔI MẬT KHẨU THỐNG KÊ THÁNG ──
 function openDoiPwThang() {
@@ -15323,6 +15406,7 @@ var GAME_FRAME = (function(){
   function mute(on){ var w = win(); try { if (w && w.__mcsgMute) w.__mcsgMute(on); } catch(e){} }
   function ngang(g){
     if (NGANG[g]){
+      if (window.MCSAndroid) { try { MCSAndroid.setLandscape(true); } catch(e){} return; } // APK: xoay ngang + ẩn thanh hệ thống bằng Android
       try {
         // toàn màn hình cả trang (không chỉ khung game) để nút 🛒 + hộp hỏi vẫn hiện bên trên game
         var de = document.documentElement, fs = de.requestFullscreen ? de.requestFullscreen() : null;
@@ -15332,6 +15416,7 @@ var GAME_FRAME = (function(){
     }
   }
   function boNgang(){
+    if (window.MCSAndroid) { try { MCSAndroid.setLandscape(false); } catch(e){} return; }
     try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
     try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); } catch(e){}
   }
@@ -15586,7 +15671,7 @@ window.addEventListener('load', function(){
 });
 
 // ─── SERVICE WORKER ───
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && !window.MCSAndroid) { // APK bản đầy đủ: trang nằm sẵn trong APK, cập nhật qua APK
   var _swUpdReloaded = false;
   // Lần mở app ĐẦU TIÊN trên máy (chưa có SW nào điều khiển trang) thì clients.claim() của SW mới cũng
   // phát sinh 'controllerchange' — đó không phải "có bản mới" nên KHÔNG tải lại (tránh mất chữ đang gõ).
