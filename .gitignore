@@ -3,3 +3,5 @@ android-admin/
 android-xepbai/
 cong-cu-tinh-ma-*.html
 *.keystore
+android-app/build/
+*-DAY-DU.sql

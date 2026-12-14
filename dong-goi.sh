@@ -13,6 +13,10 @@ TMP=$(mktemp -d); D="$TMP/$NAME"; mkdir -p "$D"
 git fetch -q origin main
 git archive --format=tar --prefix=Mucaosu/ origin/main | tar -x -C "$D"
 cp "$D/Mucaosu/android-twa/release/MuCaoSu.apk" "$D/$NAME-Android.apk"
+# APK BẢN ĐẦY ĐỦ (WebView chứa sẵn app, tự cập nhật qua repo App-cap-nhat) — bản vừa build ở android-app/build
+[ -f android-app/build/MuCaoSuPro.apk ] && cp android-app/build/MuCaoSuPro.apk "$D/$NAME-APK-day-du.apk"
+# Bản SQL ĐẦY ĐỦ (có khoá bí mật bản quyền) — chỉ khi truyền vào biến SQL_DAY_DU, không có trên GitHub
+[ -n "$SQL_DAY_DU" ] && [ -f "$SQL_DAY_DU" ] && cp "$SQL_DAY_DU" "$D/"
 PAGES=../nguyentai219.github.io
 if [ -d "$PAGES/.git" ]; then
   git -C "$PAGES" pull -q --ff-only || true
@@ -24,7 +28,11 @@ fi
 cat > "$D/DOC-TRUOC.txt" <<TXT
 Mủ Cao Su $VER — gói đầy đủ (lấy từ nhánh main trên GitHub)
 
-$NAME-Android.apk        File cài app Android (mở app web trong Chrome, tự cập nhật theo web)
+$NAME-APK-day-du.apk     (nếu có) APK BẢN ĐẦY ĐỦ "Mủ Cao Su Pro": chứa sẵn toàn bộ app, chạy cả khi mất mạng,
+                         tự kiểm tra + tải + hỏi cài bản mới (repo App-cap-nhat, mã app mu-cao-su)
+$NAME-Android.apk        APK vỏ cũ (mở app web trong Chrome, tự cập nhật theo web)
+mcs-ban-quyen-gui-loi-DAY-DU.sql  (nếu có) File SQL ĐẦY ĐỦ có khoá bí mật bản quyền — chạy 1 lần trên Supabase,
+                         GIỮ KỸ, KHÔNG CHIA SẺ, KHÔNG đưa lên GitHub
 Mucaosu/                 Toàn bộ repo app web (index.html, sw.js, manifest.json, ảnh...) + mã nguồn APK
 nguyentai219.github.io/  Repo chứa .well-known/assetlinks.json (để APK ẩn thanh địa chỉ)
 khoa-ky/                 (nếu có) Khoá ký APK + mật khẩu — GIỮ KỸ, KHÔNG CHIA SẺ. Mất khoá thì
