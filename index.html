@@ -47,7 +47,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-startup-image" href="splash.png">
-<title>Mua Bán Mủ Cao Su v3.4.6</title>
+<title>Mua Bán Mủ Cao Su v3.4.7</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 :root{
@@ -695,7 +695,7 @@ input[type=date]:focus{border-color:var(--gl)}
       </div>
       <div>
         <div class="logo-txt">Mua Bán Mủ Cao Su</div>
-        <div class="logo-ver">taidautieng@gmail.com · v3.4.6 <span id="license-countdown"></span></div>
+        <div class="logo-ver">taidautieng@gmail.com · v3.4.7 <span id="license-countdown"></span></div>
       </div>
     </div>
     <div class="hdr-acts sg-drop-wrap">
@@ -2197,7 +2197,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Hướng dẫn sử dụng</div>
-        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.4.6</div>
+        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.4.7</div>
       </div>
     </div>
 
@@ -2369,7 +2369,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Giới thiệu phần mềm</div>
-        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.4.6</div>
+        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.4.7</div>
       </div>
     </div>
 
@@ -3933,7 +3933,15 @@ function migrateKHAll(){
 }
 function getGia(t){ return lsGetO(giaKey(t)) }
 function setGia(t,v){ lsSet(giaKey(t),v) }
-function getLoai(t){ return MCS_LS.getItem(loaiKey(t)) }
+function getLoai(t){
+  var v = MCS_LS.getItem(loaiKey(t));
+  if (v && !LOAI_LBL[v]) {   // tự sửa giá trị lưu sai (VD "\"nuoc\"" do khôi phục Supabase bản cũ) hoặc không hợp lệ
+    var x = v.replace(/^"+|"+$/g, '');
+    if (LOAI_LBL[x]) { MCS_LS.setItem(loaiKey(t), x); return x; }
+    MCS_LS.removeItem(loaiKey(t)); return null;
+  }
+  return v;
+}
 function setLoai(t,v){ MCS_LS.setItem(loaiKey(t),v) }
 function getSG(){ return lsGet(sgKey()) }
 function setSG(v){ lsSet(sgKey(),v) }
@@ -4424,6 +4432,7 @@ function hideGiaSuggest(tab){
   }, 200);
 }
 function setLoaiUI(tab, loai, updateGia){
+  if (!LOAI_LBL[loai]) return;
   setLoai(tab, loai);
   document.getElementById(tab+'-loai-txt').textContent=LOAI_ICO[loai]+' '+LOAI_LBL[loai];
   // highlight option
@@ -8286,7 +8295,9 @@ function restoreFromSupabase(silent) {
       // "bớt ngày" của admin, hoặc lấy nhầm hạn dùng của máy khác cùng tài khoản) và các khoá riêng máy.
       if (r.data_key === 'license_expiry' || SB_NO_SYNC_KEYS.indexOf(r.data_key) !== -1 || isOtherAppKey(r.data_key)) return;
       if (r.data_value !== null && r.data_value !== undefined) {
-        MCS_LS.setItem(r.data_key, JSON.stringify(r.data_value));
+        // chuỗi lưu nguyên dạng (như đồng bộ lúc đăng nhập / khôi phục file) — trước đây bọc thêm dấu "…" làm hỏng
+        // các khoá chuỗi thường (VD loại mủ 'loai3_mua' thành "\"nuoc\"" → ô Loại mủ hiện "undefined undefined")
+        MCS_LS.setItem(r.data_key, typeof r.data_value === 'string' ? r.data_value : JSON.stringify(r.data_value));
       }
     });
     toast('✅ Đã khôi phục dữ liệu từ Supabase!');
@@ -12487,11 +12498,12 @@ function _dc(s){ try{ var b=atob(s),r=''; for(var i=0;i<b.length;i++) r+=String.
 
 var RESET_PW_DEFAULT = _dc('X1BHR1tU');         // mật khẩu quản lý giao dịch mặc định
 var ADMIN_PW_DEFAULT = _dc('X1tDSl9TQ0o=');     // mật khẩu quản trị mặc định
-function getThangPW(){ var v=MCS_LS.getItem(_dc('GQsSHAo8AwU=')); return v||RESET_PW_DEFAULT; }
+function _boNgoacKep(v){ return (typeof v === 'string' && /^".*"$/.test(v)) ? v.slice(1,-1) : v; } // sửa mật khẩu bị lưu thành "…" do khôi phục Supabase bản cũ
+function getThangPW(){ var v=_boNgoacKep(MCS_LS.getItem(_dc('GQsSHAo8AwU='))); return v||RESET_PW_DEFAULT; }
 function setThangPW(p){ MCS_LS.setItem(_dc('GQsSHAo8AwU='),p); }
 var THANG_PW_SB_KEY = _dc('GQsSHAo8AwU='); // = 'thang_pw' — đồng bộ để app "Xem Sổ Khách Hàng" xác thực trước khi mở Cài đặt
 if (SB_DATA_KEYS.indexOf(THANG_PW_SB_KEY) === -1) SB_DATA_KEYS.push(THANG_PW_SB_KEY);
-function getAdminPW(){ var v=MCS_LS.getItem(_dc('DAceGwM8AwU=')); return v||ADMIN_PW_DEFAULT; }
+function getAdminPW(){ var v=_boNgoacKep(MCS_LS.getItem(_dc('DAceGwM8AwU='))); return v||ADMIN_PW_DEFAULT; }
 function setAdminPW(p){ MCS_LS.setItem(_dc('DAceGwM8AwU='),p); }
 // Kiểm tra mật khẩu hợp lệ cho mọi thao tác quản lý giao dịch
 // Chấp nhận: mật khẩu quản lý giao dịch HOẶC mật khẩu quản trị (quyền cao nhất)
