@@ -66,20 +66,20 @@ bao giờ đưa khoá vào repo), nếu không APK mới không cài đè đư�
 File xác minh `assetlinks.json` nằm ở repo `nguyentai219/nguyentai219.github.io` (thư mục `.well-known/`,
 cần file `.nojekyll`).
 
-## APK bản đầy đủ "Mủ Cao Su Pro" (từ v3.3.8)
+## APK bản đầy đủ "Mủ Cao Su Pro" (từ v3.4.6)
 
 Thư mục `android-app/`: APK WebView **chứa sẵn** toàn bộ app web (index.html, games, logo, `lib/supabase.js`) — chạy cả khi
 mất mạng, trang phục vụ ở `https://appassets.androidplatform.net/Mucaosu/`, gói `io.github.nguyentai219.mucaosupro`, ký
 `mucaosu.keystore`. Cầu nối `window.MCSAndroid` (mã máy theo ANDROID_ID, cập nhật app, chia sẻ / lưu / in file, xoay ngang game).
 Vì trang nằm trong APK nên **mỗi bản web mới đều phải build + phát hành APK** để máy dùng APK nhận được:
-1. `android-app/AndroidManifest.xml`: `versionCode` +1, `versionName` = số phiên bản web (VD 3.3.9).
+1. `android-app/AndroidManifest.xml`: `versionCode` +1, `versionName` = số phiên bản web (VD 3.4.7).
 2. `KEYSTORE=... KS_PASS=... android-app/build.sh` (tự chép file web từ thư mục gốc vào APK).
 3. Phát hành tự cập nhật: `cd /home/user/app-cap-nhat && TEN_APP="Mủ Cao Su Pro" TEN_FILE=MuCaoSuPro cong-cu/phat-hanh.sh mu-cao-su
    <apk> <versionName> <versionCode> "<ghi chú>"` (repo `nguyentai219/App-cap-nhat`, thêm vào phiên bằng add_repo quyền push;
    không `--bat-buoc` trừ khi người dùng yêu cầu). Updater.java / UpdateProvider.java chép nguyên từ `cong-cu/*.java.mau` của repo đó.
 4. Gửi người dùng `.zip` + file `.apk` riêng. Bài thử tự cập nhật: bai-thu-cap-nhat (stub Android + máy chủ giả, 10 tình huống).
 
-## Bản quyền kiểm tra trên máy chủ (từ v3.3.8)
+## Bản quyền kiểm tra trên máy chủ (từ v3.4.6)
 
 Mã gia hạn MG1 6 số + mật khẩu gia hạn 16 số chỉ kiểm tra trên Supabase (`mcs_lic_sync`, `mcs_lic_redeem`,
 `supabase/mcs-ban-quyen-gui-loi.sql`). **Bản SQL trên GitHub không chứa khoá bí mật** (giá trị `__KHOA_MG1__`); bản đầy đủ

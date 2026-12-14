@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Mủ Cao Su">
 <link rel="manifest" href="manifest.json">
 <script>
-// v3.3.8: APK bản đầy đủ (WebView, cầu nối window.MCSAndroid) — chia sẻ file / in / tải file xuống qua Android
+// v3.4.6: APK bản đầy đủ (WebView, cầu nối window.MCSAndroid) — chia sẻ file / in / tải file xuống qua Android
 (function(){
   var A = window.MCSAndroid; if (!A) return;
   function b64(blob){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(blob); }); }
@@ -47,7 +47,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-startup-image" href="splash.png">
-<title>Mua Bán Mủ Cao Su v3.3.8</title>
+<title>Mua Bán Mủ Cao Su v3.4.6</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 :root{
@@ -695,7 +695,7 @@ input[type=date]:focus{border-color:var(--gl)}
       </div>
       <div>
         <div class="logo-txt">Mua Bán Mủ Cao Su</div>
-        <div class="logo-ver">taidautieng@gmail.com · v3.3.8 <span id="license-countdown"></span></div>
+        <div class="logo-ver">taidautieng@gmail.com · v3.4.6 <span id="license-countdown"></span></div>
       </div>
     </div>
     <div class="hdr-acts sg-drop-wrap">
@@ -1472,13 +1472,13 @@ input[type=date]:focus{border-color:var(--gl)}
           <button onclick="openErrorLog()" style="flex:1;padding:9px;background:var(--gb);color:var(--gd);border:1.5px solid var(--gp);border-radius:var(--r);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">📋 Xem chi tiết lỗi</button>
         </div>
       </div>
-      <!-- v3.3.8: GỬI LỖI CHO NHÀ PHÁT TRIỂN (bảng mcs_bug_reports) -->
+      <!-- v3.4.6: GỬI LỖI CHO NHÀ PHÁT TRIỂN (bảng mcs_bug_reports) -->
       <div style="padding:14px 4px;border-top:1px solid var(--g100)">
         <div style="font-size:14px;font-weight:700;color:var(--g800);margin-bottom:2px">🐞 Gửi lỗi cho nhà phát triển</div>
         <div style="font-size:12px;color:var(--g600);margin-bottom:8px">App tự quét lỗi mới nhất rồi gửi kèm nhật ký cho nhà phát triển để sửa.</div>
         <button onclick="openGuiLoi()" style="width:100%;padding:9px;border-radius:var(--r);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;background:#fef2f2;color:#b91c1c;border:1.5px solid #fca5a5">🐞 Gửi lỗi cho nhà phát triển</button>
       </div>
-      <!-- v3.3.8: CẬP NHẬT APP (chỉ hiện trong APK bản đầy đủ) -->
+      <!-- v3.4.6: CẬP NHẬT APP (chỉ hiện trong APK bản đầy đủ) -->
       <div id="apk-update-box" style="display:none;padding:14px 4px;border-top:1px solid var(--g100)">
         <div style="font-size:14px;font-weight:700;color:var(--g800);margin-bottom:2px">⬆️ Cập nhật app</div>
         <div id="apk-update-status" style="font-size:11.5px;color:var(--g600);margin-bottom:6px;word-break:break-word">—</div>
@@ -2197,7 +2197,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Hướng dẫn sử dụng</div>
-        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.3.8</div>
+        <div style="font-size:11px;color:var(--g600)">Mua Bán Mủ Cao Su v3.4.6</div>
       </div>
     </div>
 
@@ -2369,7 +2369,7 @@ input[type=date]:focus{border-color:var(--gl)}
       <span style="font-size:28px">🌿</span>
       <div>
         <div style="font-size:16px;font-weight:800;color:var(--gd)">Giới thiệu phần mềm</div>
-        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.3.8</div>
+        <div style="font-size:11px;color:var(--g600)" id="gt-ver-line">Mua Bán Mủ Cao Su v3.4.6</div>
       </div>
     </div>
 
@@ -2653,7 +2653,7 @@ var MCS_LS = _mcsStore(window.localStorage, MCS_PREFIX);
 var MCS_SS = _mcsStore(window.sessionStorage, MCS_PREFIX);
 // Khoá của các app KHÁC cùng tên miền (và 'mcsg_' = dữ liệu các game riêng trong games/*.html) — không chuyển vào kho
 // của app này, không đồng bộ lên Supabase.
-var MCS_OTHER_APP_KEY_RE = /^(mcsg_|quanlyheo|tk2_|kt_|ktai_|ltb_|tokhai-|lai_|ls_hist$|ls_unit$|hoc_|myWords$|xskh|mtdkq_|maytinh_|hui_|caosu_|rubberTasks$|dien_|elec_)/i;
+var MCS_OTHER_APP_KEY_RE = /^(mcsg_|quanlyheo|tk2_|kt_|ktai_|ltb_|tokhai-|lai_|ls_hist$|ls_unit$|hoc_|myWords$|xskh|mtdkq_|maytinh_|hui_|caosu_|rubberTasks$|dien_|elec_|anhcuoi_)/i;
 // Chuyển 1 lần dữ liệu từ khoá cũ (không tiền tố) sang khoá 'mcs_'. Chuyển qua bộ nhớ tạm (đọc → xoá
 // khoá cũ → ghi khoá mới) để không cần thêm dung lượng; ghi lỗi thì trả lại khoá cũ. Khoá 'setting_...'
 // chỉ chép, không xoá (app Lãi Suất bản cũ cũng dùng). Phiên đăng nhập Supabase 'sb-...' cũng chuyển
@@ -12421,7 +12421,7 @@ function syncLicenseOnConnect() {
   if (!localExpiry) {
     restoreLicenseFromDrive(function(data){
       if (data && data[_LSK]) {
-        // v3.3.8: hạn dùng lấy từ MÁY CHỦ (mcs_lic_sync), không khôi phục từ Drive nữa (tránh sửa file trên Drive để tăng hạn)
+        // v3.4.6: hạn dùng lấy từ MÁY CHỦ (mcs_lic_sync), không khôi phục từ Drive nữa (tránh sửa file trên Drive để tăng hạn)
         if(data.device_code && !MCS_LS.getItem('device_code')) MCS_LS.setItem('device_code', data.device_code);
         try { verifyLicenseAntiCheat(); } catch(e) {}
       } else {
@@ -12725,7 +12725,7 @@ function updBanHints() {
 // ══════════════════════════════════════════
 // HỆ THỐNG GIỚI HẠN THỜI GIAN SỬ DỤNG
 // ══════════════════════════════════════════
-// v3.3.8: mã gia hạn 6 số + mật khẩu gia hạn hôm nay (16 số) được kiểm tra TRÊN MÁY CHỦ (hàm mcs_lic_redeem) —
+// v3.4.6: mã gia hạn 6 số + mật khẩu gia hạn hôm nay (16 số) được kiểm tra TRÊN MÁY CHỦ (hàm mcs_lic_redeem) —
 // app không còn chứa khoá bí mật MG1 / tiền tố mật khẩu, không tự cộng ngày. Xem supabase/mcs-ban-quyen-gui-loi.sql.
 var _TD  = parseInt(_dc('Xg=='));  // _TD (mã hoá)
 var _LSK = _dc('AQoQFwMQFi0IGwMbHxo='); // localStorage key cho license expiry (mã hoá)
@@ -12748,7 +12748,7 @@ function getLicenseExpiry() {
 // Số ngày còn lại theo mốc 0h:
 // Ngày cài = ngày 1: còn _TD ngày
 // Ngày tiếp theo: còn _TD-1 ngày ... Khi còn 0 ngày → hết hạn, khoá ngay
-// v3.3.8: đếm theo NGÀY GIỜ VIỆT NAM (như máy chủ). "Hôm nay" không lùi quá ngày máy chủ đã báo ở lần đồng bộ gần nhất
+// v3.4.6: đếm theo NGÀY GIỜ VIỆT NAM (như máy chủ). "Hôm nay" không lùi quá ngày máy chủ đã báo ở lần đồng bộ gần nhất
 // (chỉnh lùi đồng hồ điện thoại không được thêm ngày).
 var _VN_OFF = 7*60*60*1000;
 function _ngayVN(ms) { return Math.floor((ms + _VN_OFF) / MS_PER_DAY); }
@@ -12811,7 +12811,7 @@ function _calcDeviceFingerprint(stable) {
   } catch(e) { return 'fp_unknown'; }
 }
 
-// v3.3.8: app KHÔNG còn đọc / ghi thẳng bảng device_trials (khoá anon đã bị chặn) — chỉ gọi hàm mcs_lic_sync trên máy chủ.
+// v3.4.6: app KHÔNG còn đọc / ghi thẳng bảng device_trials (khoá anon đã bị chặn) — chỉ gọi hàm mcs_lic_sync trên máy chủ.
 // Hạn dùng trên MÁY CHỦ là đúng (kể cả nhỏ hơn trên máy: lệnh "bớt ngày" của trang quản lý). Máy chủ chưa chạy file SQL
 // (hàm chưa có, lỗi 404) → giữ hạn trên máy như trước; máy mới / đã hết hạn được dùng thử 3 ngày trên máy (1 lần).
 var _licMode = '';          // 'server' | 'local' | 'net' | ''
@@ -13214,7 +13214,7 @@ function _doGiaHanInner() {
 
 
 // ══════════════════════════════════════════
-// v3.3.8: GỬI LỖI CHO NHÀ PHÁT TRIỂN — quét lỗi (đúng 4 bước "Kiểm tra lỗi ngay") + gộp nhật ký → bảng mcs_bug_reports
+// v3.4.6: GỬI LỖI CHO NHÀ PHÁT TRIỂN — quét lỗi (đúng 4 bước "Kiểm tra lỗi ngay") + gộp nhật ký → bảng mcs_bug_reports
 // (khoá anon chỉ GHI được, không đọc được báo lỗi của máy khác). Chống bấm liên tục: 1 phút / lần.
 // ══════════════════════════════════════════
 var _glBaoCao = '', _glDangGui = false;
@@ -13289,7 +13289,7 @@ function guiLoiSaoChep() {
 function _glCopyCu(t) { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e) {} ta.remove(); }
 
 // ══════════════════════════════════════════
-// v3.3.8: APK bản đầy đủ (cầu nối window.MCSAndroid) — mục "Cập nhật app" trong Cài đặt
+// v3.4.6: APK bản đầy đủ (cầu nối window.MCSAndroid) — mục "Cập nhật app" trong Cài đặt
 // ══════════════════════════════════════════
 function apkCheckUpdate() { try { MCSAndroid.checkUpdate(); } catch(e) {} setTimeout(apkUpdateRefresh, 300); }
 function apkUpdateRefresh() {

@@ -1,4 +1,4 @@
--- Mủ Cao Su Pro v3.3.8+ — BẢN QUYỀN AN TOÀN (kiểm tra mã gia hạn TRÊN MÁY CHỦ) + GỬI LỖI CHO NHÀ PHÁT TRIỂN.
+-- Mủ Cao Su Pro v3.4.6+ — BẢN QUYỀN AN TOÀN (kiểm tra mã gia hạn TRÊN MÁY CHỦ) + GỬI LỖI CHO NHÀ PHÁT TRIỂN.
 -- Chạy 1 lần: Supabase → project của app Mủ Cao Su → SQL Editor → New query → dán TOÀN BỘ → Run. Chạy lại nhiều lần không sao.
 --
 -- ⚠️ File trên GitHub KHÔNG chứa khoá bí mật (repo công khai): dùng bản ĐẦY ĐỦ người quản trị nhận riêng
